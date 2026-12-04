@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Робочий кабінет інженера з ОП — Шосткинський фаховий медичний коледж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','sans-serif'] },
+    colors: { med: {50:'#effcfb',100:'#d7f4f2',200:'#b0e8e6',300:'#7dd6d4',400:'#43bcbd',500:'#22a0a3',600:'#188288',700:'#17686e',800:'#175459',900:'#16464b',950:'#072a2f'} }
+  } }
+};
+</script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style type="text/tailwindcss">
+  .card { @apply bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition cursor-pointer select-none; }
+  .btn-p { @apply bg-med-600 text-white hover:bg-med-700 shadow-sm; }
+  .btn-o { @apply border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800; }
+  .btn-d { @apply bg-rose-600 text-white hover:bg-rose-700; }
+  .chip { @apply px-3 py-1.5 rounded-full text-xs sm:text-sm border cursor-pointer transition select-none whitespace-nowrap; }
+  .chip-on { @apply bg-med-600 text-white border-med-600 font-semibold; }
+  .chip-off { @apply bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-med-500; }
+  .navlink { @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-med-50 dark:hover:bg-slate-800 transition cursor-pointer; }
+  .nav-on { @apply bg-med-600 text-white hover:bg-med-600 dark:hover:bg-med-600 shadow; }
+  .inp { @apply w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-med-500; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold; }
+  .h2 { @apply text-lg font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100; }
+  .lbl { @apply text-[11px] font-semibold uppercase tracking-wider text-slate-400; }
+  .docpre { @apply whitespace-pre-wrap text-[13px] leading-relaxed text-slate-800 dark:text-slate-200; font-family: Georgia, 'Times New Roman', serif; }
+  .jtable { @apply w-full text-xs border-collapse; }
+  .jtable th { @apply border border-slate-300 dark:border-slate-600 bg-slate-100 dark:bg-slate-800 p-2 text-left font-semibold text-slate-700 dark:text-slate-200; }
+  .jtable td { @apply border border-slate-300 dark:border-slate-600 p-2 align-top text-slate-600 dark:text-slate-300; }
+</style>
+<style>
+  ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#94a3b8;border-radius:8px}
+  .dark ::-webkit-scrollbar-thumb{background:#475569}
+  mark{background:#fde68a;color:#111;padding:0 1px;border-radius:2px}
+  .fade-in{animation:fadeIn .35s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .flash{animation:flashK 1.7s ease}
+  @keyframes flashK{0%,100%{box-shadow:0 0 0 0 rgba(13,148,136,0)}30%{box-shadow:0 0 0 5px rgba(13,148,136,.55)}}
+  #printRoot{display:none}
+  .p-wrap{font-family:'Times New Roman',Georgia,serif;color:#000;font-size:12px;line-height:1.45}
+  .p-college{text-align:center;font-weight:700;font-size:13px}
+  .p-title{text-align:center;font-weight:700;font-size:15px;margin:8px 0 2px}
+  .p-meta{text-align:center;font-size:10px;color:#333;margin-bottom:10px;border-bottom:1px solid #000;padding-bottom:6px}
+  .p-pre{white-space:pre-wrap;font-family:'Times New Roman',Georgia,serif;font-size:12.5px;line-height:1.5;color:#000}
+  .p-table{width:100%;border-collapse:collapse;font-size:10.5px;margin:8px 0}
+  .p-table th,.p-table td{border:1px solid #000;padding:4px 6px;vertical-align:top;text-align:left}
+  .p-table th{background:#eee!important;-webkit-print-color-adjust:exact}
+  .p-note{font-size:10.5px;margin-top:6px}
+  .p-sign{margin-top:16px;font-size:12px}
+  .p-ol{margin:8px 0 0 18px;padding:0}.p-ol li{margin-bottom:6px}
+  @page{size:A4;margin:14mm}
+  @media print{
+    body>*:not(#printRoot){display:none!important}
+    #printRoot{display:block!important}
+    body{background:#fff!important}
+  }
+</style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased">
+
+<div id="app">
+  <!-- SIDEBAR -->
+  <div id="sback" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"></div>
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+      <div class="h-11 w-11 rounded-xl bg-med-600 text-white flex items-center justify-center shrink-0"><i data-lucide="briefcase-medical" class="h-6 w-6"></i></div>
+      <div class="min-w-0">
+        <div class="font-extrabold text-sm leading-tight">Кабінет інженера з ОП</div>
+        <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight mt-0.5">КЗ СОР «Шосткинський фаховий медичний коледж»</div>
+      </div>
+      <button id="sClose" class="lg:hidden ml-auto btn btn-o !p-1.5"><i data-lucide="x" class="h-4 w-4"></i></button>
+    </div>
+    <nav class="p-3 space-y-1 overflow-y-auto flex-1">
+      <div class="navlink" data-go="dash"><i data-lucide="layout-dashboard" class="h-5 w-5"></i>Дашборд інженера</div>
+      <div class="navlink" data-go="norms"><i data-lucide="book-open" class="h-5 w-5"></i>Нормативно-правова база</div>
+      <div class="navlink" data-go="docs"><i data-lucide="folder-open" class="h-5 w-5"></i>Документація і журнали</div>
+      <div class="navlink" data-go="train"><i data-lucide="graduation-cap" class="h-5 w-5"></i>Інструктажі та навчання</div>
+      <div class="navlink" data-go="audit"><i data-lucide="clipboard-check" class="h-5 w-5"></i>Аудит безпеки (чек-листи)</div>
+      <div class="navlink" data-go="civil"><i data-lucide="shield" class="h-5 w-5"></i>Воєнний стан і ЦЗ</div>
+      <div class="mt-4 mx-1 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900">
+        <div class="text-[11px] font-bold text-rose-700 dark:text-rose-300 flex items-center gap-1"><i data-lucide="phone-call" class="h-3.5 w-3.5"></i>ЕКСТРЕНІ НОМЕРИ</div>
+        <div class="text-[12px] mt-1 text-rose-800 dark:text-rose-200 leading-relaxed">101 — ДСНС · 102 — поліція<br>103 — швидка · 104 — газ<br>112 — єдиний екстрений</div>
+      </div>
+    </nav>
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-400">
+      Дані — локально у браузері · v1.0 · 12.2026<br>Звіряйте редакції на zakon.rada.gov.ua
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="lg:pl-72 min-h-screen flex flex-col">
+    <header class="sticky top-0 z-20 backdrop-blur bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center gap-3">
+        <button id="sOpen" class="lg:hidden btn btn-o !p-2"><i data-lucide="menu" class="h-5 w-5"></i></button>
+        <h1 id="secTitle" class="font-bold text-sm sm:text-base truncate hidden md:block">Дашборд інженера</h1>
+        <div id="searchWrap" class="relative flex-1 max-w-xl ml-auto">
+          <i data-lucide="search" class="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+          <input id="gsearch" type="text" autocomplete="off" placeholder="Живий пошук: накази, журнали, НПА, пам'ятки…" class="inp !pl-9">
+          <div id="searchRes" class="hidden absolute top-full mt-2 left-0 right-0 card max-h-96 overflow-y-auto z-50 p-1.5"></div>
+        </div>
+        <button id="themeBtn" class="btn btn-o !p-2" title="Темна / світла тема"><i data-lucide="moon" class="h-5 w-5"></i></button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-5 flex-1">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <section data-sec="dash" id="sec-dash" class="space-y-6 fade-in">
+        <div class="card p-5 sm:p-7 bg-gradient-to-br from-med-700 to-med-900 !border-med-800 text-white">
+          <div class="flex flex-wrap items-start gap-4">
+            <div class="flex-1 min-w-[240px]">
+              <div class="badge bg-white/15 text-med-100 mb-2"><i data-lucide="badge-check" class="h-3.5 w-3.5"></i>Робочий кабінет інженера з охорони праці</div>
+              <h2 class="text-xl sm:text-2xl font-extrabold leading-snug">Комунальний заклад Сумської обласної ради<br>«Шосткинський фаховий медичний коледж»</h2>
+              <p class="text-med-100/90 text-sm mt-2">Охорона праці · Безпека життєдіяльності · Цивільний захист · м. Шостка</p>
+            </div>
+            <div class="text-right text-sm">
+              <div class="lbl !text-med-200">Сьогодні</div>
+              <div id="todayStr" class="font-bold text-lg"></div>
+              <div class="badge bg-amber-400/20 text-amber-200 mt-2"><i data-lucide="shield-alert" class="h-3.5 w-3.5"></i>Правовий режим: воєнний стан</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="widgets" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="card p-4 cursor-pointer hover:border-rose-400 transition" data-go="dash" data-scroll="calCard">
+            <div class="flex items-center justify-between"><span class="lbl">Термінові дії</span><span class="h-9 w-9 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-600 flex items-center justify-center"><i data-lucide="siren" class="h-5 w-5"></i></span></div>
+            <div id="wUrgent" class="text-3xl font-extrabold mt-1">—</div>
+            <div id="wUrgentSub" class="text-xs text-slate-500 mt-1">заходів поточного місяця</div>
+          </div>
+          <div class="card p-4 cursor-pointer hover:border-med-400 transition" data-go="norms">
+            <div class="flex items-center justify-between"><span class="lbl">Нормативна база</span><span class="h-9 w-9 rounded-lg bg-med-100 dark:bg-med-950 text-med-600 flex items-center justify-center"><i data-lucide="book-open" class="h-5 w-5"></i></span></div>
+            <div id="wNorms" class="text-3xl font-extrabold mt-1">—</div>
+            <div class="text-xs text-slate-500 mt-1">документів у каталозі · є оновлення 2025–2026</div>
+          </div>
+          <div class="card p-4 cursor-pointer hover:border-med-400 transition" data-go="train">
+            <div class="flex items-center justify-between"><span class="lbl">Активні інструктажі</span><span class="h-9 w-9 rounded-lg bg-cyan-100 dark:bg-cyan-950 text-cyan-600 flex items-center justify-center"><i data-lucide="users" class="h-5 w-5"></i></span></div>
+            <div class="text-3xl font-extrabold mt-1">5 <span class="text-sm font-semibold text-slate-400">видів</span></div>
+            <div id="wInstrSub" class="text-xs text-slate-500 mt-1">повторний — раз на 6 міс. (3 — підвищена небезпека)</div>
+          </div>
+          <div class="card p-4 cursor-pointer hover:border-med-400 transition" data-go="audit" data-scroll="chk-card-shelter">
+            <div class="flex items-center justify-between"><span class="lbl">Стан укриттів</span><span class="h-9 w-9 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-600 flex items-center justify-center"><i data-lucide="shield" class="h-5 w-5"></i></span></div>
+            <div id="wShelter" class="text-3xl font-extrabold mt-1">0%</div>
+            <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 mt-2"><div id="wShelterBar" class="h-2 rounded-full bg-amber-500 transition-all" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="h2"><i data-lucide="zap" class="h-5 w-5 text-rose-500"></i>Швидке реагування — аварійні алгоритми в 1 клік</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mt-4">
+            <button class="btn btn-d !py-3 !justify-start" data-emg="em-student"><i data-lucide="heart-pulse" class="h-5 w-5"></i>НВ зі здобувачем освіти</button>
+            <button class="btn btn-d !py-3 !justify-start" data-emg="em-worker"><i data-lucide="user-check" class="h-5 w-5"></i>НВ з працівником</button>
+            <button class="btn !py-3 !justify-start bg-orange-600 text-white hover:bg-orange-700" data-emg="em-fire"><i data-lucide="flame" class="h-5 w-5"></i>Пожежа / задимлення</button>
+            <button class="btn !py-3 !justify-start bg-amber-600 text-white hover:bg-amber-700" data-emg="em-air"><i data-lucide="bell-ring" class="h-5 w-5"></i>Повітряна тривога</button>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <span class="lbl self-center mr-1">Швидкі бланки:</span>
+            <button class="btn btn-o !py-1.5" data-doc="ord-year"><i data-lucide="file-text" class="h-4 w-4"></i>Наказ про ОП на рік</button>
+            <button class="btn btn-o !py-1.5" data-doc="form-act"><i data-lucide="clipboard-check" class="h-4 w-4"></i>Акт-дозвіл кабінету</button>
+            <button class="btn btn-o !py-1.5" data-jrn="j-acc-stud"><i data-lucide="notebook-pen" class="h-4 w-4"></i>Журнал НВ (Н-Н)</button>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <h3 class="h2"><i data-lucide="scale" class="h-5 w-5 text-med-600"></i>Увага: свіжі законодавчі зміни (2025–2026)</h3>
+          <div id="legalNews" class="mt-3 space-y-2"></div>
+        </div>
+
+        <div class="card p-5" id="calCard">
+          <div class="flex flex-wrap items-center gap-2 justify-between">
+            <h3 class="h2"><i data-lucide="calendar-days" class="h-5 w-5 text-med-600"></i>Календар-нагадувач інженера з ОП (навчальний рік)</h3>
+            <span class="badge bg-med-100 dark:bg-med-950 text-med-700 dark:text-med-300">поточний місяць виділено</span>
+          </div>
+          <div id="calGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mt-4"></div>
+          <div class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+            <div class="lbl mb-2">Періодичні події (поза місячним календарем)</div>
+            <ul class="text-sm space-y-1.5 list-disc ml-5 text-slate-600 dark:text-slate-300">
+              <li><b>Раз на 3 роки</b> — навчання і перевірка знань посадових осіб з ОП (НПАОП 0.00-4.12-05, наказ МОН № 304).</li>
+              <li><b>Раз на 5 років</b> — перегляд інструкцій з ОП; для робіт з підвищеною небезпекою — <b>раз на 3 роки</b> (НПАОП 0.00-4.15-98).</li>
+              <li><b>Щорічно</b> — підтвердження I групи з електробезпеки; медогляди за графіком (Порядок № 1393); звіт про травматизм (форма НВ).</li>
+              <li><b>Щосеместру</b> — повторний інструктаж з БЖД зі здобувачами освіти; <b>кожні 6 міс.</b> — повторний з ОП для працівників (3 міс. — підвищена небезпека).</li>
+              <li><b>2 рази на рік</b> — тренувальні евакуації та перевірка пожежних кран-комплектів; <b>щомісяця</b> — огляд вогнегасників та укриття.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== NORMS ===================== -->
+      <section data-sec="norms" id="sec-norms" class="space-y-5 hidden fade-in">
+        <div class="card p-5">
+          <h3 class="h2"><i data-lucide="book-open" class="h-5 w-5 text-med-600"></i>Каталог нормативно-правових актів</h3>
+          <p class="text-sm text-slate-500 mt-1">Фільтр за рівнями + пошук. Позначки: <span class="badge bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Чинний</span> <span class="badge bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Набуде чинності</span> <span class="badge bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Архів</span> <span class="badge bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">Важливо</span></p>
+          <div class="flex flex-col sm:flex-row gap-3 mt-4">
+            <div id="normChips" class="flex gap-2 overflow-x-auto pb-1"></div>
+            <input id="normSearch" class="inp sm:max-w-xs sm:ml-auto" placeholder="Пошук у каталозі…">
+          </div>
+        </div>
+        <div id="normGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        <div class="card p-5">
+          <h3 class="h2"><i data-lucide="stethoscope" class="h-5 w-5 text-med-600"></i>Специфіка медичного коледжу — практичні картки</h3>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4">
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+              <div class="font-bold text-sm flex items-center gap-2"><i data-lucide="biohazard" class="h-4 w-4 text-rose-500"></i>Біобезпека на практичних заняттях</div>
+              <ul class="text-[13px] mt-2 space-y-1.5 list-disc ml-4 text-slate-600 dark:text-slate-300">
+                <li>Усі біорідини (кров, слина, слизові) вважати потенційно інфікованими — універсальні заходи захисту.</li>
+                <li>Рукавички, маска, окуляри/щиток; заборона надівати ковпачок на використану голку двома руками.</li>
+                <li>Гострі предмети — одразу в непроколюваний контейнер (жовтий), відходи кат. B — за наказом МОЗ № 1827.</li>
+                <li>Аварійна ситуація (укол, поріз, бризки): промити водою з милом, обробити 70% спиртом / 5% йодом; слизові — промити водою; доповідь керівнику, запис у журналі аварійних ситуацій.</li>
+                <li>Постконтактна профілактика ВІЛ — якомога раніше (бажано ≤2 год, не пізніше 72 год); вакцинація проти гепатиту B для персоналу та студентів ризикових практик.</li>
+              </ul>
+              <button class="btn btn-o mt-3 !py-1.5 w-full" data-doc="iop-preclin"><i data-lucide="file-text" class="h-4 w-4"></i>ІОП кабінету доклінічної практики</button>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+              <div class="font-bold text-sm flex items-center gap-2"><i data-lucide="flask-conical" class="h-4 w-4 text-amber-500"></i>Хімічні, мікробіологічні, анатомічні кабінети</div>
+              <ul class="text-[13px] mt-2 space-y-1.5 list-disc ml-4 text-slate-600 dark:text-slate-300">
+                <li>Хімія: витяжна шафа, роздільне зберігання кислот/лугів/ЛВЖ у металевих шафах, маркування, нейтралізуючі засоби.</li>
+                <li>Мікробіологія: робота з культурами лише за програмою занять; автоклавування відпрацьованого матеріалу; дезінфекція робочих поверхонь.</li>
+                <li>Анатомія: робота з фіксативами (формалін) — тільки у витяжці, нітрилові рукавички, контроль вентиляції.</li>
+                <li>Заняття — лише за наявності акта-дозволу та відповідального працівника; аптечка + засоби нейтралізації напоготові.</li>
+              </ul>
+              <button class="btn btn-o mt-3 !py-1.5 w-full" data-doc="iop-lab"><i data-lucide="file-text" class="h-4 w-4"></i>ІОП лаборанта хімлабораторії</button>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+              <div class="font-bold text-sm flex items-center gap-2"><i data-lucide="hospital" class="h-4 w-4 text-med-500"></i>Виробнича / клінічна практика в ЛПЗ</div>
+              <ul class="text-[13px] mt-2 space-y-1.5 list-disc ml-4 text-slate-600 dark:text-slate-300">
+                <li>Договір коледжу з ЛПЗ + наказ про практику зі списками та керівниками.</li>
+                <li>У 1-й день — вступний і первинний інструктажі в ЛПЗ (пожежна безпека, інфекційний контроль, ЦЗ, маршрути укриття).</li>
+                <li>Маніпуляції — лише під контролем медперсоналу; ЗІЗ — за правилами відділення.</li>
+                <li>Медичні вимоги ЛПЗ: щеплення, флюорографія, медична довідка — заздалегідь.</li>
+                <li>НВ на практиці розслідується за Положенням № 659 за участю ЛПЗ (акт Н-Н).</li>
+              </ul>
+              <button class="btn btn-o mt-3 !py-1.5 w-full" data-pos="student-practice"><i data-lucide="graduation-cap" class="h-4 w-4"></i>Калькулятор для студента-практиканта</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== DOCS ===================== -->
+      <section data-sec="docs" id="sec-docs" class="space-y-5 hidden fade-in">
+        <div class="card p-5">
+          <h3 class="h2"><i data-lucide="folder-open" class="h-5 w-5 text-med-600"></i>Локальна документація: конструктор бланків і журнали</h3>
+          <p class="text-sm text-slate-500 mt-1">Натисніть «Згенерувати бланк» — отримаєте готовий шаблон для коледжу з копіюванням та друком. Журнали відкриваються зі зразками граф.</p>
+          <div id="docsTabs" class="flex gap-2 overflow-x-auto mt-4 pb-1"></div>
+        </div>
+        <div id="docsList" class="space-y-3"></div>
+      </section>
+
+      <!-- ===================== TRAINING ===================== -->
+      <section data-sec="train" id="sec-train" class="space-y-5 hidden fade-in">
+        <div class="card p-5" id="trnCard">
+          <h3 class="h2"><i data-lucide="graduation-cap" class="h-5 w-5 text-med-600"></i>Шпаргалка: види інструктажів з ОП та БЖД</h3>
+          <div class="overflow-x-auto mt-4">
+            <table class="jtable min-w-[820px]">
+              <thead><tr><th class="w-28">Вид</th><th>З ким проводиться</th><th>Хто проводить</th><th>Періодичність / коли</th><th>Де фіксується</th></tr></thead>
+              <tbody id="trnBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+          <div class="card p-5" id="calcCard">
+            <h3 class="h2"><i data-lucide="calculator" class="h-5 w-5 text-med-600"></i>Калькулятор інструктажів, електробезпеки, ЗІЗ і медоглядів</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+              <div><label class="lbl">Посада / тип робіт</label><select id="calcPos" class="inp mt-1"><option value="">— оберіть посаду —</option></select></div>
+              <div><label class="lbl">Дата останнього повторного інструктажу</label><input id="calcDate" type="date" class="inp mt-1"></div>
+            </div>
+            <div id="calcOut" class="mt-4"></div>
+          </div>
+          <div class="card p-5">
+            <h3 class="h2"><i data-lucide="info" class="h-5 w-5 text-med-600"></i>Ключові правила навчання</h3>
+            <ul class="text-sm mt-3 space-y-2.5 list-disc ml-5 text-slate-600 dark:text-slate-300">
+              <li><b>Посадові особи</b> (директор, заступники, інженер з ОП, завідувачі кабінетами підвищеної небезпеки) проходять навчання і перевірку знань з ОП <b>не рідше 1 разу на 3 роки</b>; оформлюється протоколом постійно діючої комісії.</li>
+              <li><b>Позапланова перевірка знань</b> — при нових НПА, зміні технологій/обладнання, порушеннях, НВ/аварії, перерві в роботі понад 1 рік, на вимогу Держпраці.</li>
+              <li><b>Позаплановий інструктаж</b> — при зміні інструкцій/обладнання, порушеннях, НВ, перерві в роботі: понад <b>30 днів</b> для робіт підвищеної небезпеки, <b>60 днів</b> — для інших.</li>
+              <li><b>Студенти:</b> вступний інструктаж з БЖД — до початку занять (1 вересня); повторний — <b>на початку кожного семестру</b>; первинний — перед заняттями в кабінетах підвищеної небезпеки та практикою.</li>
+              <li><b>I група з електробезпеки</b> — неелектротехнічний персонал; присвоєння/підтвердження <b>щорічно</b>, запис у журналі (без посвідчення); перевірку проводить працівник з групою не нижче III.</li>
+              <li><b>Медогляди (Порядок № 1393):</b> попередній — при прийнятті; періодичні — за графіком для шкідливих/небезпечних робіт, профдобору, працівників до 21 року та нічних змін; заява до Держпраці про категорії — <b>до 1 грудня</b> на наступний рік.</li>
+              <li>Особи, які не пройшли інструктаж, навчання, перевірку знань або медогляд, <b>до роботи не допускаються</b> (ст. 15, 17 Закону «Про охорону праці»).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== AUDIT ===================== -->
+      <section data-sec="audit" id="sec-audit" class="space-y-5 hidden fade-in">
+        <div class="card p-5">
+          <h3 class="h2"><i data-lucide="clipboard-check" class="h-5 w-5 text-med-600"></i>Інтерактивний аудит безпеки коледжу</h3>
+          <p class="text-sm text-slate-500 mt-1">Відмітки зберігаються у вашому браузері автоматично. «Експорт / Друк» формує підписний документ із поточним станом.</p>
+        </div>
+        <div id="auditGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- ===================== CIVIL ===================== -->
+      <section data-sec="civil" id="sec-civil" class="space-y-5 hidden fade-in">
+        <div class="card p-5">
+          <h3 class="h2"><i data-lucide="bell-ring" class="h-5 w-5 text-amber-500"></i>Сигнал «Повітряна тривога» — дії за сценаріями</h3>
+          <div id="civTabs" class="flex gap-2 mt-4 flex-wrap"></div>
+          <div id="civScenario" class="mt-4"></div>
+        </div>
+        <div id="civCards" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      </section>
+
+      <footer class="mt-8 pb-6 text-[12px] text-slate-400 leading-relaxed">
+        <b>Застереження:</b> платформа є навчально-методичним інструментом інженера з ОП і не замінює офіційні тексти НПА. Перед затвердженням документів звіряйте чинні редакції на <a class="underline hover:text-med-500" href="https://zakon.rada.gov.ua" target="_blank" rel="noopener">zakon.rada.gov.ua</a> та погоджуйте з юристом і засновником. Персональні дані не збираються; прогрес чек-листів — лише у localStorage вашого браузера. Актуально станом на 04.12.2026.
+      </footer>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="mOverlay" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+  <div class="card w-full max-w-3xl max-h-[90vh] flex flex-col fade-in">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2">
+      <div id="mTitle" class="font-bold text-sm sm:text-base flex-1 min-w-0 leading-snug"></div>
+      <button id="mCopy" class="btn btn-o !py-1.5 shrink-0"><i data-lucide="copy" class="h-4 w-4"></i><span class="hidden sm:inline">Копіювати</span></button>
+      <button id="mPrint" class="btn btn-p !py-1.5 shrink-0"><i data-lucide="printer" class="h-4 w-4"></i><span class="hidden sm:inline">Експорт / Друк</span></button>
+      <button id="mClose" class="btn btn-o !p-2 shrink-0"><i data-lucide="x" class="h-4 w-4"></i></button>
+    </div>
+    <div id="mBody" class="p-4 sm:p-5 overflow-y-auto"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-slate-900 dark:bg-med-600 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+<div id="printRoot"></div>
+
+<script>
+/* ================= ДОПОМІЖНІ ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const store={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const refreshIcons=()=>{if(window.lucide)lucide.createIcons()};
+const COLLEGE='Комунальний заклад Сумської обласної ради «Шосткинський фаховий медичний коледж»';
+const SHORT='КЗ СОР «Шосткинський фаховий медичний коледж»';
+const now=new Date();
+const dateStr=now.toLocaleDateString('uk-UA');
+let toastT=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hidden'),2200)}
+function addMonths(d,m){const x=new Date(d.getTime());const day=x.getDate();x.setMonth(x.getMonth()+m);if(x.getDate()<day)x.setDate(0);return x}
+
+/* ================= НОРМАТИВНА БАЗА ================= */
+const CATLBL={law:'Закони України',kmu:'Постанови КМУ',mon:'Накази МОН',moz:'МОЗ / МВС / Держпраці (НПАОП)',local:'Локальні акти коледжу'};
+const N=[
+{id:'law-op',cat:'law',num:'№ 2694-XII від 14.10.1992',title:'Закон України «Про охорону праці»',desc:'Базовий закон: СУОП, служба ОП, права працівників, медогляди (ст. 17), розслідування НВ (ст. 22). Діє до набрання чинності Законом № 5007-IX.',url:'https://zakon.rada.gov.ua/laws/show/2694-12',status:'active'},
+{id:'law-5007',cat:'law',num:'№ 5007-IX від 12.10.2026',title:'Закон України «Про безпеку та охорону здоров’я працівників на роботі»',desc:'Підписаний 09.11.2026. Набере чинності через 6 місяців після припинення/скасування воєнного стану: оцінка профризиків, уповноважений з безпеки замість служби ОП. Готуйте перехід заздалегідь.',url:'https://zakon.rada.gov.ua/laws/show/5007-20',status:'future',hot:true},
+{id:'kzpp',cat:'law',num:'№ 322-VIII від 10.12.1971',title:'Кодекс законів про працю України (КЗпП)',desc:'Глава XI «Охорона праці»: ЗІЗ, спецхарчування, праця жінок і неповнолітніх, щорічні медогляди працівників до 21 року (ст. 195).',url:'https://zakon.rada.gov.ua/laws/show/322-08',status:'active'},
+{id:'kcz',cat:'law',num:'№ 5403-VI від 02.10.2012',title:'Кодекс цивільного захисту України',desc:'Оповіщення, евакуація, фонд захисних споруд, найпростіші укриття, обов’язки закладів освіти у сфері ЦЗ та воєнного стану.',url:'https://zakon.rada.gov.ua/laws/show/5403-18',status:'active'},
+{id:'law-osv',cat:'law',num:'№ 2145-VIII від 05.09.2017',title:'Закон України «Про освіту»',desc:'Ст. 25: безпечне освітнє середовище; обов’язок засновника і керівника забезпечити безпеку учасників освітнього процесу.',url:'https://zakon.rada.gov.ua/laws/show/2145-19',status:'active'},
+{id:'law-fpo',cat:'law',num:'№ 2745-VIII від 06.06.2019',title:'Закон України «Про фахову передвищу освіту»',desc:'Правовий статус фахового коледжу, організація освітнього процесу та практичної підготовки студентів.',url:'https://zakon.rada.gov.ua/laws/show/2745-19',status:'active'},
+{id:'law-gz',cat:'law',num:'№ 2573-IX від 06.09.2022',title:'Закон України «Про систему громадського здоров’я»',desc:'Чинний з 01.10.2023. Профілактика інфекцій, біобезпека, гігієна праці, санітарно-протиепідемічні вимоги — основа інфекційного контролю в коледжі.',url:'https://zakon.rada.gov.ua/laws/show/2573-20',status:'active'},
+{id:'kmu-337',cat:'kmu',num:'№ 337 від 17.04.2019 (ред. 2025)',title:'Порядок розслідування та обліку нещасних випадків, професійних захворювань та аварій на виробництві',desc:'Для працівників: повідомлення Держпраці та ПФУ, комісія, акт Н-1 (Н-1/П — пов’язаний з виробництвом, Н-1/НП — не пов’язаний), спецрозслідування.',url:'https://zakon.rada.gov.ua/laws/show/337-2019-п',status:'active',hot:true},
+{id:'kmu-442',cat:'kmu',num:'№ 442 від 01.08.1992',title:'Порядок проведення атестації робочих місць за умовами праці',desc:'Атестація робочих місць (лаборанти, господарські роботи) — раз на 5 років; підстави для пільг, доплат, скороченого робочого часу.',url:'https://zakon.rada.gov.ua/laws/show/442-92-п',status:'active'},
+{id:'kmu-138',cat:'kmu',num:'№ 138 від 10.03.2017',title:'Порядок створення, утримання фонду захисних споруд ЦЗ та віднесення об’єктів до фонду',desc:'Облік укриттів, паспортизація, інвентаризація фонду захисних споруд і найпростіших укриттів закладу.',url:'https://zakon.rada.gov.ua/laws/show/138-2017-п',status:'active'},
+{id:'mon-1669',cat:'mon',num:'№ 1669 від 26.12.2017',title:'Положення про організацію роботи з охорони праці та безпеки життєдіяльності учасників освітнього процесу в установах і закладах освіти',desc:'Ключовий документ коледжу: служба ОП, інструктажі з БЖД (повторний — щосеместру), акти-дозволи кабінетів, планування, контроль.',url:'https://zakon.rada.gov.ua/laws/show/z0100-18',status:'active'},
+{id:'mon-974',cat:'mon',num:'№ 974 від 15.08.2016',title:'Правила пожежної безпеки для навчальних закладів та установ системи освіти України',desc:'Протипожежний режим, евакуація, вогнегасники, плани евакуації, вимоги до кабінетів і лабораторій, тренувальні евакуації.',url:'https://zakon.rada.gov.ua/laws/show/z1229-16',status:'active'},
+{id:'mon-659',cat:'mon',num:'№ 659 від 16.05.2019',title:'Положення про порядок розслідування нещасних випадків, що сталися із здобувачами освіти під час освітнього процесу',desc:'Форма Н-Н (5 примірників): комісія протягом доби, розслідування 5 робочих днів, журнал НВ (зберігання 60 років), річний звіт форми НВ.',url:'https://zakon.rada.gov.ua/laws/show/z0612-19',status:'active'},
+{id:'mon-304',cat:'mon',num:'№ 304 від 18.04.2006 (ред. № 1514 від 22.11.2017)',title:'Положення про порядок проведення навчання і перевірки знань з питань охорони праці та БЖД в закладах системи МОН',desc:'Галузеві вимоги до навчання посадових осіб та перевірки знань у закладах освіти (періодичність — не рідше 1 разу на 3 роки).',url:'https://zakon.rada.gov.ua/laws/show/z0806-06',status:'active'},
+{id:'mon-685',cat:'mon',num:'№ 685/1013 від 18.08.2023 (спільний МВС/МОН)',title:'Порядок раннього попередження та евакуації учасників освітнього процесу в разі нападу або ризику нападу на заклад освіти',desc:'Рівні реагування, сигнали, евакуація або укриття/локдаун, взаємодія з поліцією та ДСНС. Є зміни 2025 року — звіряйте редакцію.',url:'https://zakon.rada.gov.ua/laws/show/z1583-23',status:'active'},
+{id:'moz-1393',cat:'moz',num:'№ 1393 від 08.09.2025',title:'Порядок організації та проведення обов’язкових медичних оглядів працівників певних категорій',desc:'Чинний з 18.11.2025, замінив наказ № 246. Заява до територіального органу Держпраці про категорії працівників — до 1 грудня на наступний рік.',url:'https://zakon.rada.gov.ua/laws/show/z1551-25',status:'active',hot:true},
+{id:'moz-246',cat:'moz',num:'№ 246 від 21.05.2007',title:'Порядок проведення медичних оглядів працівників певних категорій (НАКАЗ ВТРАТИВ ЧИННІСТЬ)',desc:'Втратив чинність у 2025 р. Застосовуйте Порядок № 1393 від 08.09.2025. Залишено для архіву та звірки старих графіків.',url:'https://zakon.rada.gov.ua/laws/show/z0846-07',status:'archive'},
+{id:'moz-1827',cat:'moz',num:'№ 1827 від 31.10.2024',title:'ДСанПіН «Порядок управління медичними відходами, у тому числі вимоги щодо безпечності для здоров’я населення»',desc:'Чинні з 01.04.2025. Кольорове кодування пакетів/контейнерів, збирання гострих предметів, зберігання та передача відходів — для кабінетів доклінічної практики.',url:'https://zakon.rada.gov.ua/laws/show/z1938-24',status:'active',hot:true},
+{id:'moz-325',cat:'moz',num:'№ 325 від 08.06.2015',title:'Державні санітарно-протиепідемічні правила і норми щодо поводження з медичними відходами (ВТРАТИВ ЧИННІСТЬ)',desc:'Втратив чинність з 01.04.2025. Замінений наказом МОЗ № 1827 від 31.10.2024. Архівна позиція.',url:'https://zakon.rada.gov.ua/laws/show/z0959-15',status:'archive'},
+{id:'moz-6580',cat:'moz',num:'№ 65/80 від 31.01.2013 (спільний МОЗ/МВС)',title:'Положення про медичний огляд кандидатів у водії та водіїв транспортних засобів',desc:'Водії коледжу: періодичний огляд перевізників — 1 раз на 5 років; щозмінний передрейсовий — обов’язково. Є зміни від 21.10.2026 № 1620/995.',url:'https://zakon.rada.gov.ua/laws/show/z0308-13',status:'active'},
+{id:'mvs-1417',cat:'moz',num:'№ 1417 від 30.12.2014 (МВС)',title:'Правила пожежної безпеки в Україні',desc:'Загальні вимоги: утримання шляхів евакуації, засоби пожежогасіння, електрогосподарство, протипожежні інструктажі, журнали обліку вогнегасників.',url:'https://zakon.rada.gov.ua/laws/show/z0232-15',status:'active'},
+{id:'mvs-579',cat:'moz',num:'№ 579 від 09.07.2018 (МВС, ред. 2025)',title:'Вимоги з питань використання та обліку фонду захисних споруд цивільного захисту',desc:'Утримання, облаштування та експлуатація укриттів; оновлені змінами від 12.08.2025 (чинні з 11.09.2025) — перевірте готовність укриття за новими вимогами.',url:'https://zakon.rada.gov.ua/laws/show/z0879-18',status:'active',hot:true},
+{id:'npaop-412',cat:'moz',num:'НПАОП 0.00-4.12-05 (наказ № 15 від 26.01.2005)',title:'Типове положення про порядок проведення навчання і перевірки знань з питань охорони праці',desc:'Види інструктажів, форми журналів (додатки 1–2), навчання посадових осіб раз на 3 роки, Перелік робіт з підвищеною небезпекою.',url:'https://zakon.rada.gov.ua/laws/show/z0231-05',status:'active'},
+{id:'npaop-415',cat:'moz',num:'НПАОП 0.00-4.15-98 (наказ № 9 від 29.01.1998)',title:'Положення про розробку інструкцій з охорони праці',desc:'Структура ІОП (5 розділів), розробка, затвердження, облік, видача під підпис, перегляд: 5 років / 3 роки для робіт підвищеної небезпеки.',url:'https://zakon.rada.gov.ua/laws/show/z0226-98',status:'active'},
+{id:'npaop-421',cat:'moz',num:'НПАОП 0.00-4.21-04 (наказ № 255 від 15.11.2004)',title:'Типове положення про службу охорони праці',desc:'Створення служби ОП, підпорядкування безпосередньо роботодавцю, завдання, права (приписи, відсторонення), відповідальність.',url:'https://zakon.rada.gov.ua/laws/show/z1526-04',status:'active'},
+{id:'loc-orders',cat:'local',num:'Комплект · 6 шаблонів',title:'Накази коледжу з охорони праці',desc:'Служба ОП, відповідальні в кабінетах, комісія з перевірки знань, робота з ОП/БЖД на рік, медогляди, протипожежний режим.',local:'orders',status:'active'},
+{id:'loc-regs',cat:'local',num:'Комплект · 3 шаблони',title:'Положення: СУОП, служба ОП, навчання і перевірка знань',desc:'Структуровані проєкти положень для адаптації та затвердження наказом директора.',local:'regs',status:'active'},
+{id:'loc-iops',cat:'local',num:'Комплект · 10 шаблонів',title:'Інструкції з охорони праці (за професіями та видами робіт)',desc:'Лаборант, викладач, прибиральник, електрик, водій, сторож; хімлабораторія, доклініка, ПК, електробезпека, автоклавування.',local:'iops',status:'active'},
+{id:'loc-jrn',cat:'local',num:'Комплект · 10 зразків',title:'Обов’язкові журнали інженера з ОП',desc:'Інструктажі (ОП/БЖД), інструкції та їх видача, нещасні випадки (Н-Н і Н-1), вогнегасники, електробезпека I групи.',local:'journals',status:'active'}
+];
+
+/* ================= НАКАЗИ ================= */
+const ORD=[
+{id:'ord-year',title:'Про організацію роботи з охорони праці та безпеки життєдіяльності у 2026/2027 навчальному році',
+preamble:'Відповідно до Закону України «Про охорону праці», Положення про організацію роботи з охорони праці та безпеки життєдіяльності учасників освітнього процесу в установах і закладах освіти (наказ МОН від 26.12.2017 № 1669), Кодексу цивільного захисту України, з метою створення безпечних умов освітнього процесу та попередження травматизму',
+points:[
+'Затвердити План заходів з охорони праці та безпеки життєдіяльності на 2026/2027 навчальний рік (додаток 1).',
+'Покласти загальну організацію роботи з ОП та БЖД на заступника директора; функції служби охорони праці — на інженера з охорони праці.',
+'Інженеру з ОП до 25.08.2026 організувати комісійну перевірку кабінетів, лабораторій та укриттів зі складанням актів-дозволів на проведення занять у навчальному році.',
+'До 01.09.2026 провести вступний інструктаж з БЖД зі здобувачами освіти перших курсів; первинні інструктажі — перед першими заняттями в кабінетах підвищеної небезпеки та перед практикою.',
+'Керівникам підрозділів забезпечити повторні інструктажі з БЖД зі здобувачами освіти на початку кожного семестру, а з ОП для працівників — не рідше 1 разу на 6 місяців (для робіт з підвищеною небезпекою — 1 раз на 3 місяці).',
+'Затвердити графіки перевірки знань посадових осіб (не рідше 1 разу на 3 роки) та присвоєння/підтвердження I групи з електробезпеки (щорічно) (додаток 2).',
+'Організувати обов’язкові медичні огляди працівників за Порядком, затвердженим наказом МОЗ від 08.09.2025 № 1393; до роботи осіб, які не пройшли медогляд та інструктажі, не допускати.',
+'Відповідальному за пожежну безпеку забезпечити протипожежний режим, справність засобів пожежогасіння та проведення тренувальних евакуацій не рідше 2 разів на навчальний рік.',
+'Відповідальному за укриття підтримувати готовність найпростішого укриття (вода, аптечки, освітлення, зв’язок) за вимогами наказу МВС № 579 (у редакції 2025 року) та оновлювати маршрути евакуації.',
+'Інженеру з ОП у грудні 2026 року підготувати річний звіт про стан охорони праці та травматизм (форма НВ) і проєкт плану заходів на 2027 рік.',
+'Контроль за виконанням цього наказу залишаю за собою.']},
+{id:'ord-service',title:'Про створення служби охорони праці коледжу',
+preamble:'Відповідно до статті 15 Закону України «Про охорону праці» та Типового положення про службу охорони праці (НПАОП 0.00-4.21-04), з метою організації роботи з охорони праці в закладі',
+points:[
+'Створити службу охорони праці коледжу у складі інженера з охорони праці (1 штатна одиниця), яка підпорядковується безпосередньо директору.',
+'Затвердити Положення про службу охорони праці, розроблене відповідно до НПАОП 0.00-4.21-04 (додаток 1).',
+'Призначити на посаду інженера з охорони праці ____________________ (ПІБ), який пройшов навчання та перевірку знань з питань охорони праці.',
+'Інженеру з ОП у роботі керуватися Законом України «Про охорону праці», НПАОП 0.00-4.21-04, наказами МОН № 1669 та № 304; вести обов’язкову номенклатуру справ і журналів з ОП та БЖД.',
+'Надати інженеру з ОП право видавати обов’язкові для виконання приписи та подавати подання про відсторонення від роботи осіб, які порушують вимоги ОП або не пройшли навчання, інструктаж, медогляд.',
+'Спеціалісту з кадрів ознайомити працівників із цим наказом під підпис.',
+'Контроль за виконанням наказу залишаю за собою.']},
+{id:'ord-resp',title:'Про призначення відповідальних за охорону праці та БЖД у структурних підрозділах і кабінетах',
+preamble:'Відповідно до Положення, затвердженого наказом МОН від 26.12.2017 № 1669, з метою забезпечення безпечних умов освітнього процесу в кабінетах і лабораторіях',
+points:[
+'Призначити відповідальними за стан охорони праці та БЖД у кабінетах, лабораторіях та інших структурних підрозділах їх керівників (завідувачів кабінетами) згідно з переліком (додаток 1).',
+'Відповідальним особам проводити первинні, повторні, позапланові та цільові інструктажі з БЖД зі здобувачами освіти та з ОП із підпорядкованими працівниками з обов’язковою реєстрацією у журналах.',
+'Відповідальним особам щоденно оглядати приміщення та обладнання, утримувати у справному стані ЗІЗ, засоби пожежогасіння та аптечки; готувати кабінети до комісійної перевірки (акт-дозвіл).',
+'Заборонити проведення занять у кабінетах підвищеної небезпеки (хімії, мікробіології, анатомії, доклінічної практики) без чинного акта-дозволу та поза присутністю відповідального працівника.',
+'Інженеру з ОП до «___» __________ 20___ р. провести навчання відповідальних осіб та забезпечити їх інструкціями з ОП і журналами встановлених форм.',
+'Контроль за виконанням наказу покласти на заступника директора.']},
+{id:'ord-comm',title:'Про створення постійно діючої комісії з перевірки знань з питань охорони праці',
+preamble:'Відповідно до НПАОП 0.00-4.12-05 «Типове положення про порядок проведення навчання і перевірки знань з питань охорони праці» та Положення, затвердженого наказом МОН від 18.04.2006 № 304 (у редакції наказу МОН від 22.11.2017 № 1514)',
+points:[
+'Створити постійно діючу комісію з перевірки знань з питань охорони праці у складі не менше 3 осіб: голова — директор (або заступник директора); члени — інженер з охорони праці, завідувач денного відділення, представник профспілкового комітету (за згодою).',
+'Усі члени комісії мають пройти навчання та перевірку знань з питань охорони праці в установленому порядку; голова комісії — у навчальному закладі/організації, що має відповідні умови.',
+'Перевірку знань проводити за затвердженим графіком (додаток 1); результати оформлювати протоколами за формою згідно з НПАОП 0.00-4.12-05 та реєструвати у журналі засідань комісії.',
+'Працівників, які не пройшли перевірку знань, до виконання обов’язків не допускати; повторну перевірку призначати у строк до 1 місяця.',
+'Контроль за виконанням наказу залишаю за собою.']},
+{id:'ord-med',title:'Про організацію обов’язкових медичних оглядів працівників у 2027 році',
+preamble:'Відповідно до статті 17 Закону України «Про охорону праці» та Порядку організації та проведення обов’язкових медичних оглядів працівників певних категорій, затвердженого наказом МОЗ України від 08.09.2025 № 1393',
+points:[
+'Затвердити Перелік категорій працівників коледжу, які підлягають обов’язковим медичним оглядам у 2027 році (додаток 1): роботи зі шкідливими та небезпечними чинниками (хімічні реагенти, біологічні агенти), роботи з професійним добором, працівники віком до 21 року, нічні зміни (сторожі).',
+'Інженеру з ОП спільно з кадровою службою до 1 грудня поточного року подати до територіального органу Держпраці заяву про визначення категорій працівників для проведення медоглядів у наступному році.',
+'Укласти (поновити) договір із закладом охорони здоров’я на проведення попередніх і періодичних медоглядів; затвердити поіменні списки та графік проходження (додаток 2).',
+'Медогляди проводити за рахунок коштів роботодавця із збереженням місця роботи (посади) та середньої заробітної плати на час їх проходження.',
+'Не допускати до роботи осіб, які не пройшли обов’язкові медичні огляди; висновки медичної комісії враховувати при допуску до робіт і забезпеченні ЗІЗ.',
+'Контроль за виконанням наказу покласти на заступника директора.']},
+{id:'ord-fire',title:'Про затвердження протипожежного режиму та Інструкції про заходи пожежної безпеки в коледжі',
+preamble:'Відповідно до Правил пожежної безпеки в Україні (наказ МВС від 30.12.2014 № 1417) та Правил пожежної безпеки для навчальних закладів та установ системи освіти України (наказ МОН від 15.08.2016 № 974), з метою забезпечення пожежної безпеки',
+points:[
+'Затвердити Інструкцію про заходи пожежної безпеки в коледжі (додаток 1) та ввести її в дію з «___» __________ 20___ р.',
+'Призначити відповідальним за пожежну безпеку в цілому по коледжу заступника директора з адміністративно-господарської роботи; у кожному приміщенні — завідувача кабінету (керівника підрозділу).',
+'Встановити протипожежний режим: заборона куріння та відкритого вогню; заборона несертифікованих електронагрівальних приладів; щоденний огляд приміщень після завершення занять; відключення електроприладів, крім чергових і систем безпеки.',
+'Відповідальному за електрогосподарство утримувати електромережі у справному стані; пошкоджені розетки, кабелі та прилади негайно виводити з експлуатації.',
+'Завідувачу господарством забезпечити приміщення вогнегасниками за нормами, вести журнал обліку та своєчасне перезарядження; перевірку пожежних кран-комплектів проводити 2 рази на рік зі складанням акта.',
+'Інженеру з ОП організувати протипожежні інструктажі та тренувальні евакуації не рідше 2 разів на навчальний рік; плани евакуації оновити до початку занять.',
+'Контроль за виконанням наказу залишаю за собою.']}
+];
+
+/* ================= ПОЛОЖЕННЯ ================= */
+const REG=[
+{id:'reg-suop',title:'про систему управління охороною праці (СУОП) коледжу',sections:[
+{h:'Загальні положення',items:['СУОП — комплекс взаємопов’язаних заходів, процедур і ресурсів, спрямованих на збереження життя, здоров’я і працездатності працівників та безпеку здобувачів освіти під час освітнього процесу.','СУОП охоплює всі структурні підрозділи: навчальні кабінети й лабораторії, господарську частину, гуртожиток (за наявності), укриття, транспорт.','Розроблено відповідно до Закону України «Про охорону праці», наказу МОН № 1669, НПАОП 0.00-4.21-04.']},
+{h:'Мета і основні завдання',items:['Забезпечення безпечних і нешкідливих умов праці та освітнього процесу, попередження травматизму і профзахворювань.','Навчання безпечним методам роботи, проведення інструктажів, перевірки знань, медоглядів.','Розслідування та облік НВ (Н-Н, Н-1), аналіз причин, розробка профілактичних заходів.']},
+{h:'Функції управління',items:['Директор: загальне керівництво, затвердження планів і наказів, фінансування заходів, розподіл обов’язків.','Заступники та завідувачі кабінетами: безпечний стан приміщень і обладнання, інструктажі, акти-дозволи.','Інженер з ОП: методичне забезпечення, контроль, документація, розслідування НВ, звітність.','Працівники: дотримання інструкцій, застосування ЗІЗ, негайне повідомлення про небезпеки та НВ.']},
+{h:'Планування та фінансування',items:['Щорічний План заходів з ОП та БЖД складається інженером з ОП до початку року і затверджується директором.','Заходи фінансуються за рахунок коштів засновника/спеціального фонду та інших джерел, не заборонених законом.','План включає: навчання, медогляди, ЗІЗ, ремонти, пожежну безпеку, утримання укриттів, оновлення документації.']},
+{h:'Контроль та відповідальність',items:['Триступеневий контроль: I — щоденний (керівник підрозділу), II — щомісячний (комісія з інженером з ОП), III — щоквартальний (директор).','Результати контролю оформлюються актами/записами; порушення — приписи інженера з ОП із строками усунення.','Посадові особи та працівники несуть дисциплінарну, адміністративну, матеріальну та кримінальну відповідальність згідно із законом.']}
+]},
+{id:'reg-service',title:'про службу охорони праці коледжу',sections:[
+{h:'Загальні положення',items:['Служба ОП створюється відповідно до ст. 15 Закону України «Про охорону праці» та НПАОП 0.00-4.21-04; у коледжі — інженер з охорони праці.','Служба підпорядковується безпосередньо директору; ліквідується лише у разі ліквідації закладу.','Працівник служби ОП має право на рівні умови праці та оплату з керівниками основних підрозділів.']},
+{h:'Основні завдання',items:['Організація роботи з ОП та БЖД: інструктажі, навчання, перевірка знань, медогляди, ЗІЗ, атестація робочих місць.','Контроль дотримання вимог НПА з ОП, пожежної безпеки та ЦЗ у всіх підрозділах.','Розслідування та облік НВ і мікротравм, аналіз травматизму, підготовка звітності (форма НВ).']},
+{h:'Обов’язки інженера з ОП',items:['Розробляти проєкти наказів, положень, інструкцій, планів; вести журнали та номенклатуру справ.','Організовувати вступні інструктажі, акти-дозволи кабінетів, графіки перевірки знань і медоглядів.','Брати участь у комісіях (перевірки знань, розслідування НВ, приймання кабінетів, аудит укриттів).']},
+{h:'Права служби ОП',items:['Безперешкодний доступ до приміщень, обладнання, документації для перевірок.','Видавати керівникам підрозділів обов’язкові для виконання приписи про усунення порушень.','Подавати директору подання про відсторонення осіб, які не пройшли навчання/інструктаж/медогляд або порушують вимоги ОП.','Залучати фахівців підрозділів до перевірок і розслідувань.']},
+{h:'Відповідальність',items:['Інженер з ОП несе відповідальність за невиконання покладених завдань, несвоєчасне розслідування НВ, недостовірну звітність.','Виконання приписів служби ОП є обов’язковим для всіх працівників закладу.']}
+]},
+{id:'reg-training',title:'про навчання і перевірку знань з питань охорони праці та БЖД',sections:[
+{h:'Загальні положення',items:['Розроблено відповідно до НПАОП 0.00-4.12-05, наказу МОН № 304 (ред. № 1514) та Положення № 1669.','Усі працівники при прийнятті та протягом трудової діяльності проходять навчання, інструктажі й перевірку знань з ОП; здобувачі освіти — інструктажі з БЖД.']},
+{h:'Навчання посадових осіб',items:['Періодичне навчання і перевірка знань — не рідше 1 разу на 3 роки; новопризначені — протягом першого року.','Перелік посад визначається наказом директора (директор, заступники, інженер з ОП, завідувачі кабінетами підвищеної небезпеки, завгосп).','Позапланова перевірка — нові НПА, зміна обладнання/технологій, порушення, НВ, перерва понад 1 рік, вимога Держпраці.']},
+{h:'Комісія з перевірки знань',items:['Постійно діюча комісія (не менше 3 осіб) створюється наказом; члени комісії самі проходять навчання і перевірку знань.','Результати оформлюються протоколом; особи, що не пройшли перевірку, до роботи не допускаються, повторна перевірка — до 1 місяця.']},
+{h:'Інструктажі',items:['Вступний — з усіма новоприйнятими, відрядженими, практикантами; проводить інженер з ОП; журнал вступного інструктажу.','Первинний, повторний (6 міс.; 3 міс. — підвищена небезпека), позаплановий, цільовий — проводить безпосередній керівник робіт; журнали за формами НПАОП 0.00-4.12-05.','Здобувачі освіти: вступний з БЖД — до початку навчального року; повторний — на початку кожного семестру; первинний — перед заняттями в кабінетах підвищеної небезпеки та практикою (в т.ч. у ЛПЗ).']},
+{h:'Електробезпека та спецнавчання',items:['Неелектротехнічний персонал отримує I групу з електробезпеки (щорічне підтвердження, журнал); електротехнічний — II–III з посвідченням.','Роботи підвищеної небезпеки — за окремим навчанням та нарядом-допуском (за потреби).']}
+]}
+];
+
+/* ================= ІНСТРУКЦІЇ З ОП ================= */
+const IOP=[
+{id:'iop-lab',t:'для лаборанта хімічного кабінету (хімічної лабораторії)',
+general:['До роботи допускаються особи, які пройшли медогляд, вступний і первинний інструктажі з ОП, навчання безпечним методам роботи та мають I групу з електробезпеки.','Небезпечні чинники: хімічні опіки кислотами й лугами, отруєння парами реагентів, порізи склом, термічні опіки, ураження струмом, пожежа.','Обов’язкові ЗІЗ: халат, захисні окуляри, стійкі рукавички; заборонено піпетувати ротом, приймати їжу та зберігати продукти в лабораторії.'],
+before:['Одягти спецодяг; увімкнути витяжну шафу за 10–15 хв до роботи; перевірити освітлення та вентиляцію.','Перевірити цілісність посуду, наявність маркування реагентів, справність нагрівальних приладів і заземлення.','Перевірити аптечку, вогнегасник, нейтралізуючі розчини (2% сода — для кислот; 1–2% борна/оцтова кислота — для лугів), пісок; про несправності доповісти завідувачу кабінету.'],
+during:['Операції з леткими, їдкими та токсичними речовинами виконувати лише у витяжній шафі; кислоту вливати у воду, а не навпаки.','Нагрівання — на справних приладах; отвір пробірки спрямовувати від себе та людей; не залишати увімкнені прилади без нагляду.','Відпрацьовані реагенти збирати у спеціальні ємності; концентрати кислот, лугів і органіку у каналізацію не зливати.','Розлитий реагент негайно нейтралізувати за інструкцією, приміщення провітрити.'],
+after:['Вимкнути нагрівальні прилади, воду, витяжну шафу (після провітрювання); реагенти здати у шафу, що замикається.','Вимити посуд, прибрати робоче місце, знешкодити відходи, зняти спецодяг, вимити руки з милом.','Перевірити знеструмлення та зачинення кабінету; зробити запис у журналі роботи лабораторії.'],
+emergency:['Опік кислотою — промити водою, обробити 2% содою; лугом — промити водою, 1–2% борною кислотою; очі промивати 10–15 хв і негайно до лікаря.','Поріз — обробити антисептиком, накласти пов’язку; отруєння парами — вивести потерпілого на свіже повітря, викликати 103.','Загоряння — знеструмити, застосувати вогнегасник/пісок (ЛВЖ водою не гасити), викликати 101, евакуювати людей; доповісти керівнику.']},
+{id:'iop-teacher',t:'для викладача під час проведення навчальних занять',
+general:['Викладач відповідає за безпеку здобувачів освіти під час заняття; допускається після інструктажів, перевірки знань з ОП/БЖД та медогляду (за вимогами).','Небезпечні чинники: обладнання кабінету, електроприлади, реагенти, біоматеріали, скупчення людей під час евакуації.','Викладач зобов’язаний знати план евакуації, маршрут до укриття, розташування аптечки, вогнегасника та аварійного вимикача.'],
+before:['Оглянути кабінет: справність меблів, обладнання, відсутність пошкоджень електромережі, вільні проходи.','Перевірити наявність акта-дозволу (для кабінетів підвищеної небезпеки), аптечки, засобів пожежогасіння.','Провести первинний/цільовий інструктаж з БЖД перед новим видом робіт із записом у журналі.'],
+during:['Не залишати студентів без нагляду в лабораторіях; практичні роботи — лише за інструкціями та під контролем.','Стежити за застосуванням ЗІЗ, забороняти самовільні досліди та несправні прилади.','При сигналах тривоги/пожежі — негайно припинити заняття та організувати евакуацію за планом.'],
+after:['Організувати прибирання робочих місць, вимкнення обладнання; перевірити відсутність студентів у кабінеті.','Зробити запис про заняття та інструктажі у відповідних журналах; повідомити про несправності завгоспу/інженеру з ОП.'],
+emergency:['При травмуванні студента — домедична допомога, 103, повідомлення директора та інженера з ОП (розслідування за наказом МОН № 659).','Пожежа — 101, евакуація групи за маршрутом, перекличка на місці збору.','Повітряна тривога — організований перехід до укриття зі списком групи та аптечкою.']},
+{id:'iop-cleaner',t:'для прибиральника службових приміщень',
+general:['До роботи допускаються особи після медогляду та інструктажів з ОП; небезпеки: слизькі підлоги, мийні й дезінфікуючі засоби, електроприлади, гострі предмети у смітті.','ЗІЗ: халат/фартух, гумові рукавички, нековзке взуття; за потреби — маска та окуляри.','Заборонено змішувати хлорвмісні засоби з кислотними (виділення токсичного газу) та використовувати немарковані розчини.'],
+before:['Одягти ЗІЗ; перевірити справність інвентарю, маркування ємностей із розчинами, вентиляцію.','Оглянути приміщення: розлите скло/рідини прибирати лише з рукавичками, використовуючи щітку та совок.','Переконатися у справності пилососа та шнурів; пошкоджене — не використовувати.'],
+during:['Вологе прибирання — зі знаком «Обережно, слизька підлога»; сходи прибирати зверху вниз, тримаючись за поручень.','Гострі предмети та медвідходи збирати у щільні непроколювані ємності, не пересипати сміття руками.','Дезрозчини готувати за інструкцією у провітрюваному приміщенні; не залишати їх у доступі студентів.','Не мити увімкнені електроприлади, розетки та світильники вологою ганчіркою.'],
+after:['Вимити та висушити інвентар, здати розчини на зберігання у господарську шафу; зняти ЗІЗ, вимити руки.','Вимкнути електроприлади, зачинити господарське приміщення; повідомити завгоспа про несправності.'],
+emergency:['При потраплянні засобу в очі/на шкіру — промити великою кількістю води, звернутися по меддопомогу.','Ураження струмом — знеструмити, домедична допомога, 103.','Пожежа — 101, евакуація; не гасити водою електрообладнання.']},
+{id:'iop-elec',t:'для електромонтера (електрика) з обслуговування електроустановок до 1000 В',
+general:['Допускаються особи не молодше 18 років, які пройшли медогляд, навчання, стажування та мають групу з електробезпеки не нижче III (до 1000 В) з посвідченням.','Небезпеки: ураження струмом, електрична дуга, падіння з висоти (стремянка), опіки.','ЗІЗ: діелектричні рукавички (з чинним випробуванням), килимок, інструмент з ізольованими руків’ями, каска, окуляри, спецодяг.'],
+before:['Отримати завдання/наряд-допуск; перевірити справність ЗІЗ (штамп випробування рукавичок), інструменту, драбини.','Виконати технічні заходи: відключення, вивішення плакатів «Не вмикати — працюють люди», перевірка відсутності напруги, заземлення (за потреби).','Перевірити освітлення та огородження робочої зони; сторонніх не допускати.'],
+during:['Працювати лише зі знятою напругою; роботи під напругою — за окремим нарядом і технологією, з другим працівником.','Не залишати відкритими щити та струмопровідні частини; використовувати справні запобіжники номіналу за проєктом.','Заміну ламп, ремонт розеток виконувати знеструмленими; тимчасові мережі не прокладати.'],
+after:['Зняти огородження та плакати, подати напругу, перевірити роботу мережі; прибрати інструмент.','Зробити запис у журналі ремонтів/оглядів; ЗІЗ здати на зберігання.'],
+emergency:['Ураження струмом — негайно знеструмити (або відтягти сухим непровідним предметом), оцінити дихання/пульс, СЛР за потреби, 103.','Загоряння електромережі — знеструмити, застосувати вуглекислотний/порошковий вогнегасник, 101.','Про всі інциденти доповідати директору та інженеру з ОП.']},
+{id:'iop-driver',t:'для водія автомобіля',
+general:['Допускаються особи з посвідченням відповідної категорії, які пройшли медогляди (попередній, періодичний за Положенням № 65/80, щозмінний передрейсовий) та інструктажі з ОП.','Небезпеки: ДТП, рухомі частини, паливо-мастильні матеріали, слизька дорога, мінна небезпека на маршрутах.','Водій зобов’язаний знати ПДР, маршрут, порядок дій при ДТП та сигналах тривоги.'],
+before:['Пройти передрейсовий медогляд і отримати відмітку в путівному листі; перевірити гальма, кермове, світло, шини, аптечку, вогнегасник, знак аварійної зупинки.','Перевірити рівень палива/оливи; за несправностей — до рейсу не виїжджати.','Уточнити дорожню обстановку та дозволені маршрути (воєнний стан, блокпости, комендантська година).'],
+during:['Дотримуватися ПДР, швидкісного режиму, дистанції; пасажирів перевозити лише за призначенням і в межах місткості.','Заборонено керувати втомленим, під дією ліків, що знижують увагу; телефон — лише hands-free.','Заправка — при вимкненому двигуні; палити біля паливної системи заборонено.','Під час тривоги на маршруті — зупинитися у безпечному місці подалі від споруд-цілей, укриття за обстановкою.'],
+after:['Поставити авто на стоянку, заглушити двигун, оглянути; повідомити про несправності завгоспу/механіку.','Здати путівний лист, пройти післярейсовий огляд (за наявності ознак захворювання); запис у журналі.'],
+emergency:['ДТП — увімкнути аварійку, знак, домедична допомога, 102/103, повідомити керівника; не переміщувати авто без потреби (фіксація).','Загоряння — вогнегасник, 101, евакуація пасажирів.','Тривога — виконати вказівки щодо укриття; про підозрілі предмети на дорозі — 101/102, не наближатися.']},
+{id:'iop-guard',t:'для сторожа (охоронця)',
+general:['Допускаються особи після медогляду (нічні зміни — обов’язково за Порядком № 1393) та інструктажів з ОП; небезпеки: нічна робота, правопорушники, електроприлади, слизькі покриття.','Сторож зобов’язаний знати план обходу, розташування вимикачів, вогнегасників, тривожної кнопки, телефони екстрених служб і адміністрації.','Заборонено самовільно ремонтувати електрообладнання та залишати пост без дозволу.'],
+before:['Прийняти пост, ключі, засоби зв’язку та ліхтар; перевірити освітлення території, справність замків і сигналізації.','Оглянути маршрути обходу: прибрати перешкоди, звернути увагу на підозрілі предмети (не чіпати — 101/102).','Перевірити журнал приймання-здавання поста та зробити запис.'],
+during:['Обхід території — за графіком, з ліхтарем, обережно на слизьких ділянках; двері зачиняти без різких ударів.','Не допускати сторонніх; при проникненні — не затримувати самостійно, тривожна кнопка/102, спостереження з безпечного місця.','Електроприлади використовувати справні; обігрівачі — лише дозволені наказом.'],
+after:['Здати пост, ключі та засоби зв’язку; записати події зміни у журнал; повідомити адміністрацію про порушення.'],
+emergency:['Пожежа — 101, оповіщення, зустріч підрозділів, евакуація людей (за наявності).','Тривога — перейти до укриття за інструкцією, забезпечити доступ людей до укриття (ключі).','Виявлення підозрілого предмета — не торкатися, відійти, огородити, 101/102.']},
+{id:'iop-preclin',t:'для роботи в кабінеті доклінічної практики (біоматеріали, медичний інструментарій)',
+general:['Допускаються працівники та здобувачі освіти після інструктажів з ОП/БЖД; усі біологічні рідини вважаються потенційно інфікованими (універсальні заходи).','Небезпеки: уколи й порізи, інфікування через слизові, контакт з деззасобами, опіки при стерилізації.','ЗІЗ: медичний халат/костюм, нітрилові рукавички, маска, окуляри або щиток; за потреби — фартух.'],
+before:['Одягти ЗІЗ; перевірити справність обладнання, наявність непроколюваного контейнера для гострих предметів і пакетів для відходів кат. B (за наказом МОЗ № 1827).','Перевірити комплектність аптечки та засобів при аварійних ситуаціях (70% спирт, 5% йод, мило, серветки), дезрозчинів.','Провести інструктаж студентів перед новими маніпуляціями з відміткою в журналі.'],
+during:['Маніпуляції з гострими предметами — обережно, без передачі «з рук у руки»; використані голки — одразу в контейнер, ковпачок не надівати двома руками.','Не допускати бризок: працювати в окулярах/щитку; забруднені поверхні дезінфікувати одразу.','Рукавички змінювати після кожної маніпуляції/пошкодження; руки мити до і після роботи.','Студенти виконують інвазивні елементи лише на фантомах або під безпосереднім контролем викладача.'],
+after:['Знешкодити інструменти (дезінфекція/передстерилізаційне очищення), відходи передати за схемою поводження; зняти ЗІЗ, вимити руки.','Прибрати робочі місця, вимкнути обладнання; запис у журналі роботи кабінету.'],
+emergency:['Укол/поріз — промити водою з милом, обробити 70% спиртом, 5% йодом; бризки в очі/слизові — промити водою або фізрозчином.','Негайно доповісти керівнику; запис у журналі аварійних ситуацій; консультація щодо постконтактної профілактики ВІЛ (≤72 год, бажано ≤2 год).','Розбите скло з біоматеріалом — збирати щіткою/совком у рукавичках, місце дезінфікувати.']},
+{id:'iop-pc',t:'при роботі з персональним комп’ютером',
+general:['До роботи допускаються особи після інструктажу з ОП та I групи з електробезпеки; небезпеки: ураження струмом, зорове та м’язово-скелетне навантаження, статична електрика.','Робоче місце: монітор на відстані 50–70 см, верхній край — на рівні очей; стілець з підтримкою спини; освітлення без відблисків.','Заборонено працювати з пошкодженими кабелями, торкатися тильних панелей увімкненого обладнання.'],
+before:['Оглянути кабелі, розетки, корпуси на відсутність пошкоджень; перевірити стійкість монітора та системного блока.','Відрегулювати освітлення, положення крісла; переконатися у вільних проходах.'],
+during:['Робити регламентовані перерви 10–15 хв через кожні 45–60 хв роботи (гімнастика для очей і спини).','Не захаращувати вентиляційні отвори, не ставити рідини біля техніки; не перевантажувати подовжувачі.','Не залишати увімкнене обладнання без нагляду на тривалий час.'],
+after:['Коректно завершити роботу, вимкнути обладнання та знеструмити (крім серверного/чергового); протерти пил сухою серветкою.','Повідомити відповідального про несправності; запис у журналі (за наявності).'],
+emergency:['Іскріння/дим — негайно знеструмити, вогнегасник ВВК/порошковий (не вода), 101 за потреби.','Ураження струмом — знеструмити, домедична допомога, 103.','Тривога/пожежа — вимкнути ПК, евакуація за планом.']},
+{id:'iop-el1',head:'ІНСТРУКЦІЯ З ЕЛЕКТРОБЕЗПЕКИ',t:'для неелектротехнічного персоналу (I група з електробезпеки)',
+general:['I група присвоюється неелектротехнічному персоналу, що використовує електрообладнання (викладачі, лаборанти, прибиральники, сторожі), після інструктажу та усної перевірки знань працівником з групою не нижче III.','Присвоєння/підтвердження — не рідше 1 разу на рік; оформлюється журналом, посвідчення не видається.','Небезпеки: ураження струмом через пошкоджену ізоляцію, вологі руки, перевантажені мережі.'],
+before:['Перед увімкненням оглянути шнур, вилку, корпус; за пошкоджень — не вмикати, повідомити відповідального.','Переконатися у сухості рук і підлоги біля обладнання, наявності заземлення (для обладнання класу I).'],
+during:['Вмикати/вимикати обладнання лише за вилку, не за шнур; не користуватися саморобними подовжувачами та «жучками».','Не торкатися одночасно обладнання та батарей опалення/водопроводу; не пересувати увімкнені прилади.','Не допускати потрапляння рідин на обладнання; не розкривати корпуси.'],
+after:['Вимкнути обладнання з мережі, прибрати робоче місце; про виявлені несправності зробити запис/повідомлення.'],
+emergency:['Людину під напругою — знеструмити або відокремити сухим непровідним предметом; оцінити свідомість/дихання, СЛР за потреби, 103.','Загоряння — знеструмити, ВВК/порошковий вогнегасник, 101.','Повідомити керівника та інженера з ОП про кожен інцидент.']},
+{id:'iop-autoclave',t:'при автоклавуванні та стерилізації обладнання',
+general:['Допускаються особи, які пройшли навчання роботі з посудинами, що працюють під тиском, інструктаж з ОП та медогляд; небезпеки: опіки парою, розгерметизація, ураження струмом.','ЗІЗ: термостійкі рукавички, фартух, окуляри; знати розташування запобіжного клапана, манометра та аварійного вимикача.','Заборонено експлуатувати автоклав із несправним манометром, клапаном або простроченим техоглядом.'],
+before:['Перевірити рівень води, стан ущільнювача кришки, справність манометра (червона риска), запобіжного клапана, заземлення.','Правильно завантажити матеріал (не переповнювати, упаковки для пари — перфоровані); кришку закрити рівномірно по діагоналі.'],
+during:['Виставити режим за інструкцією виробника; не відходити під час набору тиску; контролювати показники.','Заборонено відкривати кришку до падіння тиску до нуля та охолодження; не перевищувати робочий тиск.','При витіканні пари, сторонніх шумах — аварійне вимкнення, не наближатися до кришки.'],
+after:['Дочекатися нульового тиску та охолодження, відкрити кришку «від себе», вивантажити матеріал у терморукавичках.','Злити конденсат, вимкнути живлення, протерти камеру; запис у журналі стерилізації (режим, час, партія).'],
+emergency:['Опік парою — охолоджувати чистою прохолодною водою 15–20 хв, стерильна пов’язка, 103 за тяжкості.','Розгерметизація/вибух — знеструмити, евакуювати людей, 101 за загоряння, доповідь керівнику; обладнання не використовувати до огляду.']}
+];
+
+/* ================= ФОРМИ ================= */
+const FRM=[
+{id:'form-act',title:'Акт-дозвіл на проведення занять у кабінеті (лабораторії)',text:
+`ЗАТВЕРДЖУЮ
+Директор ${SHORT}
+____________________ (власне ім’я ПРІЗВИЩЕ)
+«___» ____________ 20___ р.
+
+АКТ-ДОЗВІЛ
+на проведення навчальних занять у кабінеті (лабораторії) № ______
+____________________________________________________________
+(назва кабінету / лабораторії, корпус, поверх)
+
+Комісія у складі:
+голова комісії — заступник директора ____________________
+члени комісії — інженер з охорони праці ____________________
+завідувач кабінету (лабораторії) ____________________
+представник профспілкового комітету ____________________
+
+склала цей акт про те, що кабінет (лабораторію) перевірено і підготовлено до проведення навчальних занять у 20___/20___ навчальному році.
+
+ПЕРЕВІРЕНО:
+1. Відповідність приміщення санітарним нормам: освітлення, вентиляція, температурний режим, водопостачання та каналізація.
+2. Стан меблів і обладнання: стійкість, закріплення, справність витяжної шафи (для хімічних/анатомічних кабінетів).
+3. Електробезпека: стан розеток, вимикачів, шнурів, заземлення; відсутність пошкоджень ізоляції та тимчасових мереж.
+4. Наявність і справність засобів пожежогасіння, аптечки першої допомоги, ЗІЗ.
+5. Наявність інструкцій з ОП/БЖД, журналів інструктажів, плану евакуації, куточка з охорони праці.
+6. Умови зберігання реактивів/біоматеріалів: маркування, шафи, що замикаються, непроколювані контейнери, деззасоби.
+
+ВИСНОВОК КОМІСІЇ:
+Кабінет (лабораторія) № ______ ВІДПОВІДАЄ вимогам охорони праці та безпеки життєдіяльності. Дозволяється проведення навчальних занять за профілем кабінету.
+
+Акт дійсний до «___» ____________ 20___ р. (на поточний навчальний рік).
+
+Підписи членів комісії:
+Голова комісії        ____________________
+Члени комісії         ____________________   ____________________   ____________________`},
+{id:'form-prog',title:'Програма вступного інструктажу з БЖД для здобувачів освіти',text:
+`ЗАТВЕРДЖУЮ
+Директор ${SHORT}
+____________________
+«___» ____________ 20___ р.
+
+ПРОГРАМА
+вступного інструктажу з безпеки життєдіяльності
+для здобувачів освіти (орієнтовний обсяг — 4 години)
+
+Проводить: інженер з охорони праці (або особа, яка пройшла навчання і перевірку знань з ОП/БЖД) до початку навчальних занять. Реєстрація — у журналі вступного інструктажу з БЖД.
+
+Тема 1. Загальні відомості про коледж та організацію безпеки (0,5 год).
+Структура закладу, служба ОП, відповідальні особи, права та обов’язки здобувачів освіти з безпеки, Положення № 1669.
+
+Тема 2. Правила поведінки в закладі та на території (0,5 год).
+Режим роботи, правила пересування корпусами, сходами, заборони (вікна, дах, електроприміщення), профілактика травматизму на перервах.
+
+Тема 3. Пожежна безпека (0,5 год).
+Причини пожеж, план евакуації, маршрути та місця збору, вогнегасники (призначення), сигнал оповіщення, дії при пожежі, номер 101.
+
+Тема 4. Дії за сигналом «Повітряна тривога» та цивільний захист (0,5 год).
+Сигнали оповіщення, маршрути до укриття, правила поведінки в укритті, правило «двох стін», порядок виходу після відбою.
+
+Тема 5. Мінна безпека (0,5 год).
+Правило «Не підходь! Не чіпай! Телефонуй 101!», підозрілі предмети та уламки, безпечні маршрути, поведінка на звільнених територіях.
+
+Тема 6. Безпека в кабінетах підвищеної небезпеки та медична специфіка (0,5 год).
+Хімічні, мікробіологічні, анатомічні кабінети, доклінічна практика: ЗІЗ, біобезпека, поводження з гострими предметами та медвідходами, дії при аварійних ситуаціях з біорідинами.
+
+Тема 7. Електробезпека та побутова безпека (0,5 год).
+Електроприлади, заборони, ураження струмом — перші дії; безпека на дорозі, у транспорті, водойми, ожеледиця.
+
+Тема 8. Домедична допомога та порядок дій при нещасному випадку (0,5 год).
+Аптечка, виклик 103, повідомлення викладача/керівника; кровотечі, опіки, непритомність — базові алгоритми; облік мікротравм.
+
+Підсумок: усне опитування, відмітка у журналі. Особи, які не пройшли вступний інструктаж, до занять у кабінетах підвищеної небезпеки не допускаються.
+
+Розробив: інженер з охорони праці ____________________`}
+];
+
+/* ================= ЖУРНАЛИ ================= */
+const JRN=[
+{id:'j-intro-op',title:'Журнал реєстрації вступного інструктажу з охорони праці (працівники)',basis:'Форма — додаток 1 до НПАОП 0.00-4.12-05. Проводить інженер з ОП з усіма новоприйнятими, відрядженими та практикантами.',
+cols:['Дата проведення','ПІБ того, хто проходить інструктаж','Рік народження','Посада (професія)','Назва підрозділу','Підпис того, хто проходить','ПІБ інструктора','Підпис інструктора'],
+sample:['01.09.2026','Ковальчук Ірина Петрівна','1990','Лаборант','Хімічна лабораторія','(підпис)','Мельник О. В., інженер з ОП','(підпис)'],
+note:'Аркуші нумерують, прошнуровують, скріплюють підписом керівника та печаткою (за наявності). Строк зберігання — за номенклатурою справ закладу.'},
+{id:'j-work-op',title:'Журнал реєстрації інструктажів з ОП на робочому місці (первинний, повторний, позаплановий, цільовий)',basis:'Форма — додаток 2 до НПАОП 0.00-4.12-05. Проводить безпосередній керівник робіт, який пройшов перевірку знань.',
+cols:['Дата','ПІБ працівника','Рік народження','Професія (посада)','Вид інструктажу','Причина (позаплановий/цільовий)','ПІБ, посада інструктора','Підпис працівника','Підпис інструктора'],
+sample:['15.09.2026','Ковальчук І. П.','1990','Лаборант','Повторний','—','Сидоренко Л. М., зав. лабораторії','(підпис)','(підпис)'],
+note:'Повторний — не рідше 1 разу на 6 місяців (3 місяці — роботи підвищеної небезпеки). Для цільового — зазначати наказ/наряд-допуск.'},
+{id:'j-intro-bjd',title:'Журнал реєстрації вступного інструктажу з БЖД (здобувачі освіти)',basis:'Положення, затверджене наказом МОН № 1669. Проводить інженер з ОП до початку навчальних занять (для 1-х курсів — до 1 вересня).',
+cols:['Дата','ПІБ здобувача освіти','Рік народження','Курс, група, спеціальність','Підпис здобувача','ПІБ інструктора','Підпис інструктора'],
+sample:['28.08.2026','Ткаченко Артем Ігорович','2010','1 курс, гр. 11, Сестринська справа','(підпис)','Мельник О. В., інженер з ОП','(підпис)'],
+note:'Рекомендується також відмітка про проведення вступного інструктажу в журналі обліку навчальних занять групи.'},
+{id:'j-bjd-other',title:'Журнал реєстрації первинного, повторного, позапланового, цільового інструктажів з БЖД (здобувачі освіти)',basis:'Положення № 1669. Проводять викладачі/керівники практики перед заняттями в кабінетах підвищеної небезпеки, практикою, заходами.',
+cols:['Дата','ПІБ здобувача','Група','Вид інструктажу','Тема / причина проведення','ПІБ, посада інструктора','Підпис здобувача','Підпис інструктора'],
+sample:['01.09.2026','Ткаченко А. І.','11','Первинний','Кабінет хімії, робота з реактивами','Сидоренко Л. М., викладач','(підпис)','(підпис)'],
+note:'Повторний — на початку кожного семестру. За Положенням № 1669 записи можуть вестися у журналі обліку навчальних занять; окремий журнал зручний для системного контролю.'},
+{id:'j-instr',title:'Журнал реєстрації інструкцій з охорони праці',basis:'НПАОП 0.00-4.15-98. Облік розроблених, затверджених і переглянутих інструкцій закладу.',
+cols:['№ з/п','Дата затвердження','Індекс та назва інструкції','Розробник (ПІБ, посада)','Дата останнього перегляду','Дата наступного перегляду','Примітка'],
+sample:['1','30.08.2026','ІОП-05-2026 для лаборанта хімічного кабінету','Мельник О. В., інженер з ОП','30.08.2026','30.08.2029','Роботи підвищеної небезпеки — перегляд 3 роки'],
+note:'Інструкції переглядають не рідше 1 разу на 5 років; для робіт підвищеної небезпеки — 1 раз на 3 роки, а також при зміні НПА/обладнання.'},
+{id:'j-issue',title:'Журнал видачі інструкцій з охорони праці',basis:'НПАОП 0.00-4.15-98. Інструкції видаються керівникам підрозділів під підпис (на руки або для ознайомлення на робочому місці).',
+cols:['Дата видачі','Індекс і назва інструкції','№ примірника','ПІБ, посада отримувача','Підрозділ','Підпис отримувача','Дата повернення','Відмітка про повернення'],
+sample:['01.09.2026','ІОП-05-2026, лаборант хім. кабінету','2','Сидоренко Л. М., зав. лабораторії','Хімічна лабораторія','(підпис)','—','Видано на робоче місце'],
+note:'Контрольований примірник зберігається в інженера з ОП; застарілі редакції вилучаються з відміткою.'},
+{id:'j-acc-stud',title:'Журнал реєстрації нещасних випадків зі здобувачами освіти',basis:'Додаток 4 до Положення, затвердженого наказом МОН № 659 від 16.05.2019 (рекомендована форма).',
+cols:['№ з/п','Дата, час події','ПІБ потерпілого, рік народження','Клас (група)','Місце події','Обставини і причини','Дата складання, номер акта Н-Н','Діагноз та наслідки','Підпис потерпілого (представника) про отримання акта Н-Н'],
+sample:['1','12.10.2026, 10:15','Ткаченко А. І., 2010','11','Кабінет хімії, ауд. 204','Поріз скла під час миття посуду; порушення інструкції','17.10.2026, № 1','Різана рана кисті; амбулаторно','(підпис)'],
+note:'Аркуші нумерують, прошнуровують, скріплюють печаткою. Журнал зберігають у закладі освіти 60 років. Якщо акт Н-Н надсилається поштою — у графі 9 зазначають дату і номер відправлення. Окремо рекомендується журнал мікротравм (додаток 6).'},
+{id:'j-acc-work',title:'Журнал реєстрації нещасних випадків з працівниками',basis:'Постанова КМУ № 337 від 17.04.2019 (ред. 2025). Облік НВ, гострих профзахворювань та аварій.',
+cols:['№ з/п','Дата і час події','ПІБ потерпілого, рік народження','Посада, підрозділ','Місце та обставини події','Дата і номер акта Н-1 (Н-1/П, Н-1/НП)','Наслідки, дні непрацездатності','Дата надсилання примірників','Примітка (ПФУ, Держпраці, профспілка)'],
+sample:['1','03.11.2026, 08:40','Гончар М. О., 1978','Прибиральник','Коридор 2 пов., падіння на мокрій підлозі','10.11.2026, № 1 (Н-1/П)','Забій; 7 днів','11.11.2026','Повідомлено ПФУ, Держпраці 03.11.2026'],
+note:'Повідомлення Держпраці та ПФУ — негайно засобами зв’язку; письмово (додаток 2) — не пізніше наступного робочого дня. Комісія — наказом не пізніше наступного робочого дня; розслідування — 5 робочих днів.'},
+{id:'j-fire',title:'Журнал обліку вогнегасників та засобів пожежогасіння',basis:'Правила пожежної безпеки в Україні (МВС № 1417) та Правила для закладів освіти (МОН № 974).',
+cols:['№ з/п','Тип і марка вогнегасника','Заводський номер','Дата введення в експлуатацію','Місце розташування','Дата перевірки / перезарядки','Результат перевірки','Дата наступного ТО','Відповідальний (ПІБ, підпис)'],
+sample:['1','ВП-5 (порошковий)','04512','01.09.2024','Корпус 1, 2 пов., біля ауд. 204','01.12.2026','Справний, тиск у нормі','01.03.2027','Гончар М. О. (підпис)'],
+note:'Щомісячний огляд із записом; перезарядка/ТО — за паспортом виробника. Окремо обліковують пожежні кран-комплекти, рукави та стволи (перевірка 2 рази на рік з актом).'},
+{id:'j-el1',title:'Журнал обліку та перевірки знань з електробезпеки (I група, неелектротехнічний персонал)',basis:'Правила безпечної експлуатації електроустановок споживачів (НПАОП 40.1-1.21-98).',
+cols:['№ з/п','Дата перевірки','ПІБ працівника','Посада, підрозділ','Присвоєння / підтвердження','Група','Результат','ПІБ, посада перевіряючого (група не нижче III)','Підпис працівника','Дата наступної перевірки'],
+sample:['1','02.09.2026','Ковальчук І. П.','Лаборант, хім. лабораторія','Підтвердження','I','Знання підтверджено','Петренко В. С., електромонтер III гр.','(підпис)','02.09.2027'],
+note:'I група присвоюється без видачі посвідчення; підтвердження — не рідше 1 разу на рік. Перевірку проводить працівник з групою не нижче III, призначений наказом.'}
+];
+
+/* ================= ЧЕК-ЛИСТИ ================= */
+const CHK=[
+{id:'cabinet',icon:'flask-conical',title:'Кабінет / лабораторія перед початком навчального року (Акт-дозвіл)',desc:'Комісійна перевірка до 25 серпня; підстава для акта-дозволу на проведення занять.',items:[
+{t:'Приміщення відповідає санітарним нормам: освітлення, вентиляція, температура, водопостачання',ref:'ДСанПіН'},
+{t:'Меблі та обладнання стійкі, закріплені; шафи прикручені до стін'},
+{t:'Підлога, стеля, вікна без пошкоджень; проходи та виходи вільні'},
+{t:'Розетки, вимикачі, шнури без ушкоджень; тимчасових мереж немає',ref:'НПАОП 40.1-1.21-98'},
+{t:'Заземлення обладнання справне; є протокол перевірки (за потреби)'},
+{t:'Витяжна шафа працює (хімія, анатомія); є акт перевірки ефективності'},
+{t:'Реактиви марковані, зберігаються роздільно у шафах, що замикаються'},
+{t:'ІОП та журнали інструктажів у наявності, актуальні',ref:'НПАОП 0.00-4.15-98'},
+{t:'Аптечка укомплектована, терміни придатності чинні'},
+{t:'Вогнегасник справний, перезаряджений, на місці; є відмітка в журналі',ref:'МОН № 974'},
+{t:'План евакуації та покажчики на поверхі актуальні'},
+{t:'ЗІЗ за нормами в наявності (халати, рукавички, окуляри)'},
+{t:'Непроколювані контейнери та пакети для медвідходів (доклініка)',ref:'МОЗ № 1827'},
+{t:'Стерилізаційне обладнання справне, манометр/клапан перевірені'},
+{t:'Куточок охорони праці оформлений, екстрені номери на стенді'},
+{t:'Акт-дозвіл складено, підписано комісією та затверджено директором',ref:'МОН № 1669'}]},
+{id:'fire',icon:'flame',title:'Пожежна безпека',desc:'Щомісячний контроль + аудит перед початком семестрів.',items:[
+{t:'Шляхи евакуації вільні, двері відчиняються зсередини без ключа'},
+{t:'Плани евакуації на кожному поверсі, актуальні та читабельні',ref:'МОН № 974'},
+{t:'Аварійне освітлення та покажчики «Вихід» працюють'},
+{t:'Автоматична пожежна сигналізація справна; договір на ТО чинний'},
+{t:'Система оповіщення чутна в усіх приміщеннях (перевірено)'},
+{t:'Вогнегасники за нормами, доступні, з бирками; журнал обліку ведеться',ref:'МВС № 1417'},
+{t:'Строки перезарядки/ТО вогнегасників не прострочені'},
+{t:'Пожежні кран-комплекти: рукави перекочені, стволи на місці, перевірка 2 р./рік з актом'},
+{t:'Електро щити закриті, доступ обмежений; біля них немає горючих матеріалів'},
+{t:'Заборонені саморобні обігрівачі, подовжувачі «гірлянди»'},
+{t:'Протипожежні інструктажі проведені, журнали заповнені'},
+{t:'Наказ про протипожежний режим чинний, відповідальні призначені'},
+{t:'Тренувальна евакуація проведена цього семестру (2 р./рік), є акт/протокол'},
+{t:'Місця куріння відсутні/заборонені; знаки розміщені'},
+{t:'Горищні, підвальні, комори замкнені, не захаращені'}]},
+{id:'shelter',icon:'shield',title:'Найпростіше укриття / захисна споруда ЦЗ',desc:'Щомісячний огляд відповідальним + акт готовності. Вимоги — наказ МВС № 579 (ред. 2025).',items:[
+{t:'Паспорт/облікова картка укриття оформлені; наказ про відповідального чинний',ref:'КМУ № 138'},
+{t:'Місткість розрахована (≥0,5 м²/особу), фактична чисельність не перевищує'},
+{t:'Не менше двох виходів (для містких укриттів); двері відчиняються вільно'},
+{t:'Конструкції без тріщин/протікань; підтоплення відсутнє'},
+{t:'Вентиляція працює (природна/примусова), повітрообмін достатній'},
+{t:'Робоче та аварійне освітлення справні; запас батарейок/ліхтарів'},
+{t:'Питна вода: ~3 л/добу на особу, запас на 2–3 доби; графік оновлення',ref:'МВС № 579'},
+{t:'Технічна вода та ємності марковані'},
+{t:'Туалети/біотуалети, засоби гігієни, пакети для сміття'},
+{t:'Місця для сидіння/лежання; проходи не захаращені'},
+{t:'Аптечка + турнікети, гемостатичні засоби; терміни придатності чинні'},
+{t:'Вогнегасники, пісок, інструмент (лом, лопата) на місцях'},
+{t:'Зв’язок: телефон/радіо на батарейках, павербанки; список екстрених номерів'},
+{t:'Покажчики маршрутів, план розміщення, правила поведінки на стенді'},
+{t:'Доступ 24/7: ключі у чергового/охорони, дублікати позначені'},
+{t:'Щомісячний огляд із записом у журналі; акт готовності до н.р. складено'}]},
+{id:'electro',icon:'zap',title:'Електробезпека та засоби індивідуального захисту (ЗІЗ)',desc:'Квартальний аудит + щоденний візуальний контроль відповідальними.',items:[
+{t:'Електрощити замкнені, марковані; сторонні предмети всередині відсутні'},
+{t:'Оголені дроти, скрутки, пошкоджена ізоляція — відсутні'},
+{t:'Автомати та ПЗВ справні, номінали відповідають навантаженню'},
+{t:'Заземлення/занулення перевірене; протоколи чинні',ref:'НПАОП 40.1-1.21-98'},
+{t:'Переносні прилади оглянуті, інвентарні номери, дефектні вилучені'},
+{t:'Подовжувачі справні, без послідовного з’єднання та перевантаження'},
+{t:'Діелектричні рукавички електрика випробувані (штамп чинний), килимок, ізольований інструмент'},
+{t:'I група з електробезпеки присвоєна/підтверджена (журнал, ≤12 міс.)'},
+{t:'Електромонтер має посвідчення II–III групи, перевірка знань чинна'},
+{t:'ЗІЗ видані за нормами, особові картки обліку ведуться'},
+{t:'ЗІЗ фактично застосовуються (окуляри, рукавички, халати — спостереження)'},
+{t:'Умови зберігання ЗІЗ належні (сухо, окремо від особистого одягу)'},
+{t:'Плакат/пам’ятка «Перша допомога при ураженні струмом» розміщена'},
+{t:'Наказ про відповідального за електрогосподарство чинний'}]}
+];
+
+/* ================= ІНСТРУКТАЖІ (ТАБЛИЦЯ) ================= */
+const TRN=[
+['Вступний','Працівники: усі новоприйняті, відряджені, практиканти. Здобувачі: вступний з БЖД — усі 1-х курси (та нові студенти).','Працівники — інженер з ОП; здобувачі — інженер з ОП (або особа, що пройшла навчання і перевірку знань).','Одноразово: при прийнятті на роботу / до початку навчального року.','Журнал вступного інструктажу з ОП; журнал вступного інструктажу з БЖД.'],
+['Первинний','На робочому місці: нові/переведені працівники, новий вид робіт; студенти — перед першим заняттям у кабінеті підвищеної небезпеки та практикою (в т.ч. в ЛПЗ).','Безпосередній керівник робіт (завідувач кабінету, керівник практики), який пройшов перевірку знань.','До початку самостійної роботи / занять; індивідуально або з групою однорідних робіт.','Журнал інструктажів на робочому місці; журнал БЖД (або журнал обліку навчальних занять).'],
+['Повторний','Усі працівники за програмою первинного; здобувачі освіти — уся група.','Той самий керівник робіт / викладач.','Працівники: не рідше 1 разу на 6 міс. (роботи підвищеної небезпеки — 1 раз на 3 міс.). Студенти: на початку кожного семестру (2 р./рік).','Відповідні журнали інструктажів із зазначенням виду «повторний».'],
+['Позаплановий','Працівники та здобувачі — при зміні НПА, інструкцій, обладнання/технологій, порушеннях вимог безпеки, НВ/аваріях, перерві в роботі (понад 30 днів — підвищена небезпека, 60 днів — інші), на вимогу органів нагляду.','Керівник робіт / викладач; за обсягом позапланового інструктажу, визначеним причиною.','За подією; обсяг і причина визначаються у кожному випадку.','Журнали із зазначенням причини проведення.'],
+['Цільовий','Разові роботи не за фахом (вантаження, прибирання території), ліквідація аварій, роботи за нарядом-допуском; екскурсії, виїзні заходи, змагання.','Керівник робіт / відповідальний за захід (за наказом).','Перед кожною такою роботою/заходом.','Журнали (з посиланням на наказ/наряд-допуск); наряд-допуск.']
+];
+
+/* ================= ПОСАДИ (КАЛЬКУЛЯТОР) ================= */
+const POS=[
+{id:'lab-chem',name:'Лаборант хімічного кабінету',rep:3,el:'I (неелектротехнічний персонал), підтвердження щорічно',ziz:'Халат, захисні окуляри, хімічно стійкі рукавички; респіратор — за потреби',med:'Попередній + періодичний (хімічний чинник) за Порядком № 1393 та затвердженим графіком (як правило 1 р./рік)',note:'Роботи з кислотами/лугами — у витяжній шафі; роботи підвищеної небезпеки → повторний інструктаж раз на 3 місяці.'},
+{id:'lab-micro',name:'Лаборант мікробіологічного кабінету',rep:3,el:'I, підтвердження щорічно',ziz:'Халат/костюм, нітрилові рукавички, маска/респіратор, ковпак; окуляри при роботі з культурами',med:'Попередній + періодичний 1 р./рік (біологічний чинник) за Порядком № 1393',note:'Автоклавування відпрацьованого матеріалу; дезінфекція поверхонь; рекомендована вакцинація проти гепатиту B.'},
+{id:'teach-clin',name:'Викладач клінічних дисциплін (доклінічна/клінічна практика)',rep:6,el:'I, підтвердження щорічно',ziz:'Медичний халат, рукавички, маска; окуляри/щиток при роботі з біоматеріалом',med:'Попередній + періодичний (контакт з біоматеріалом — біологічний чинник) за переліком контингентів, як правило 1 р./рік',note:'На практиці в ЛПЗ — додатковий інструктаж у закладі; вакцинація гепатит B; контроль аварійних ситуацій з біорідинами.'},
+{id:'teach-theory',name:'Викладач теоретичних дисциплін',rep:6,el:'I, підтвердження щорічно',ziz:'Спеціальні ЗІЗ не передбачені (стандартні умови)',med:'За результатами оцінки умов праці/переліком контингентів (ПЕОМ, голосове навантаження — за показаннями)',note:'Регламентовані перерви при роботі з ПК; ергономіка робочого місця.'},
+{id:'cleaner',name:'Прибиральник службових приміщень',rep:6,el:'I, підтвердження щорічно',ziz:'Халат/фартух, гумові рукавички, нековзке взуття; маска/окуляри при роботі з деззасобами',med:'Попередній + періодичний (контакт з дезінфікуючими/мийними засобами — хімічний чинник) за графіком, як правило 1 р./рік',note:'Заборона змішування хлорвмісних і кислотних засобів; маркування розчинів; знаки «слизька підлога».'},
+{id:'electrician',name:'Електромонтер (електрик) до 1000 В',rep:3,el:'II–III (електротехнічний персонал), посвідчення; перевірка знань щорічно',ziz:'Діелектричні рукавички (випробувані), килимок, ізольований інструмент, каска, окуляри, спецодяг',med:'Попередній + періодичний (роботи в електроустановках, висота) за Порядком № 1393',note:'Роботи зі зняттям напруги, плакати, наряд-допуск за потреби; група не нижче III для самостійного обслуговування.'},
+{id:'driver',name:'Водій автомобіля',rep:3,el:'I (при самостійному дрібному ремонті — за рішенням роботодавця)',ziz:'Сигнальний жилет, рукавички, ліхтар; взуття за сезоном',med:'За Положенням № 65/80: періодичний для водіїв-перевізників — 1 раз на 5 років; щозмінний передрейсовий — обов’язково',note:'Роботи з підвищеною небезпекою (дорожній рух) → повторний інструктаж раз на 3 місяці; путівний лист з відміткою медпрацівника.'},
+{id:'guard',name:'Сторож (охоронець)',rep:6,el:'I, підтвердження щорічно',ziz:'Ліхтар, сигнальний жилет; сезонне взуття/одяг для обходу території',med:'Обов’язковий (нічні зміни) за Порядком № 1393: попередній + періодичний за графіком',note:'Нічні зміни — окремий критерій обов’язкового медогляду; знати тривожну кнопку, маршрути, ключі від укриття.'},
+{id:'student-practice',name:'Здобувач освіти на клінічній практиці (ЛПЗ)',rep:0,el:'Не присвоюється (робота під контролем персоналу)',ziz:'За правилами ЛПЗ: халат/костюм, рукавички, маска, ковпак; окуляри/щиток — за показами',med:'За вимогами ЛПЗ: медична довідка, щеплення (гепатит B, кір тощо), флюорографія — заздалегідь',note:'БЖД: вступний — до початку н.р.; первинний — у ЛПЗ у 1-й день; повторний — щосеместру; цільовий — перед новими маніпуляціями/заходами. НВ — розслідування за МОН № 659.'}
+];
+
+/* ================= КАЛЕНДАР ================= */
+const CAL=[
+{m:'Січень',e:['Повторні інструктажі з БЖД на початку II семестру','Повторні інструктажі з ОП за 6-місячним графіком','Ревізія аптечок кабінетів і укриття']},
+{m:'Лютий',e:['Перевірка стану електрогосподарства та ЗІЗ','Навчання відповідальних за укриття','Коригування планів евакуації']},
+{m:'Березень',e:['Аудит пожежної безпеки; перевірка кран-комплектів (1 з 2 на рік)','Тренувальна евакуація (1 з 2 на рік)','Тиждень БЖД і мінної безпеки зі студентами']},
+{m:'Квітень',e:['Медогляди працівників за графіком','Випробування діелектричних засобів','Підготовка наказів і договорів на практику в ЛПЗ']},
+{m:'Травень',e:['Цільові інструктажі перед виробничою практикою','Перевірка готовності кабінетів до сесії','Попередній аналіз стану ОП і травматизму за рік']},
+{m:'Червень',e:['Інструктажі перед екскурсіями та заліками','План ремонтів обладнання й вентиляції на літо','Контроль чинності актів-дозволів']},
+{m:'Липень',e:['Перегляд інструкцій з ОП за графіком (5/3 роки)','Проєкти наказів на новий навчальний рік','Приймання ремонтів, перевірка витяжних шаф']},
+{m:'Серпень',e:['Комісійна прийомка кабінетів, акти-дозволи — до 25.08','Перевірка готовності укриттів і планів евакуації','Наказ про організацію роботи з ОП/БЖД на н.р.; оновлення стендів і журналів']},
+{m:'Вересень',e:['Вступний інструктаж з БЖД (1 курси) та з ОП (нові працівники)','Первинні інструктажі в кабінетах підвищеної небезпеки','Тренувальна евакуація; графіки перевірки знань і медоглядів']},
+{m:'Жовтень',e:['Протипожежні інструктажі, перевірка вогнегасників','Аудит кабінетів підвищеної небезпеки','Заняття з мінної безпеки та дій при тривозі']},
+{m:'Листопад',e:['Перевірка знань посадових осіб за графіком','Підготовка укриття до зими: вода, освітлення, опалення','Аналіз травматизму за семестр']},
+{m:'Грудень',e:['До 01.12 — заява до Держпраці про категорії медоглядів на наступний рік (№ 1393)','Річний звіт з ОП і травматизму (форма НВ)','План заходів з ОП на наступний рік; перегляд інструкцій за графіком','Підсумки перевірки знань; аудит укриттів перед канікулами']}
+];
+const ACAD=[7,8,9,10,11,0,1,2,3,4,5,6];
+
+/* ================= АВАРІЙНІ АЛГОРИТМИ ================= */
+const EMG=[
+{id:'em-student',title:'Нещасний випадок зі здобувачем освіти (форма Н-Н)',refs:'Наказ МОН № 659 від 16.05.2019 (z0612-19). Мікротравми — окремий журнал; випадки поза освітнім процесом — Порядок КМУ № 270.',steps:[
+'Негайно організувати домедичну допомогу потерпілому; викликати 103 (за потреби — транспортування до найближчого ЗОЗ).',
+'Зберегти обстановку на місці події, якщо це не загрожує іншим; за неможливості — зафіксувати (схема, фото, акт).',
+'Негайно повідомити директора та інженера з ОП; під час виїзних заходів поза містом — також орган управління освітою за місцем події.',
+'Директор негайно: усуває причини, повідомляє батьків/законних представників, надсилає письмовий запит до ЗОЗ (довідка про характер і тяжкість ушкодження).',
+'Протягом доби — наказ про комісію (не менше 3 осіб): голова — заступник директора з ОП, інженер з ОП, представник профспілки, представник батьківського самоврядування (за згодою). НЕ включається працівник, відповідальний за кабінет, де стався НВ.',
+'Комісія проводить розслідування протягом 5 робочих днів (за потреби — продовження до 1 місяця наказом): обставини, причини, свідки, зв’язок з освітнім процесом, заходи запобігання.',
+'Складаються акт розслідування та акт Н-Н у 5 примірниках; директор затверджує їх протягом 1 робочого дня; примірники надсилаються протягом 3 робочих днів: потерпілому/батькам, керівнику підрозділу, службі ОП, органу управління освітою, профспілці.',
+'Наказ про виконання заходів; реєстрація у журналі НВ (зберігання 60 років); річний звіт за формою НВ. При отруєнні/протиправних діях — додатково поліція та заклад громадського здоров’я. Смертельні/групові — спеціальне розслідування органу управління освітою (15 робочих днів).']},
+{id:'em-worker',title:'Нещасний випадок з працівником (форма Н-1)',refs:'Постанова КМУ № 337 від 17.04.2019 (ред. 2025): ФСС замінено ПФУ; строки — за чинною редакцією.',steps:[
+'Домедична допомога, виклик 103, транспортування до ЗОЗ; усунути загрозу для інших; зберегти обстановку (за неможливості — акт + фото/відеофіксація).',
+'Негайно повідомити директора; роботодавець надсилає письмовий запит до ЗОЗ — медичний висновок про діагноз і тяжкість травми (додаток 1 до Порядку № 337).',
+'Негайно засобами зв’язку повідомити територіальні органи Держпраці та ПФУ; письмове повідомлення (додаток 2) — не пізніше наступного робочого дня. Також: профспілка, орган управління/засновник; зберігати підтвердження відправлення.',
+'Наказ про комісію — не пізніше наступного робочого дня; непарна кількість членів (мінімум 3): голова — інженер з ОП, представник ПФУ, представник профспілки (або уповноважена працівників), за потреби — лікар з гігієни праці. Заборонено включати безпосереднього керівника робіт потерпілого.',
+'Розслідування — 5 робочих днів з дня наказу (може бути продовжено за потреби): огляд місця, пояснення свідків, перевірка інструктажів, НПА, стану обладнання.',
+'Акт за формою Н-1 (додаток 11) з висновком: Н-1/П — пов’язаний з виробництвом; Н-1/НП — не пов’язаний. Затверджує роботодавець; примірники — потерпілому, ПФУ, Держпраці, профспілці.',
+'Смертельний, груповий (2+), тяжкі наслідки, зникнення — СПЕЦІАЛЬНЕ розслідування комісією Держпраці (15 робочих днів): повідомити поліцію (102), прокуратуру, місцеву адміністрацію, профспілку вищого рівня — протягом доби засобами зв’язку, паперово — не пізніше наступного робочого дня.',
+'Наказ про заходи запобігання; облік у журналі; приховування НВ тягне відповідальність аж до кримінальної. За гострого профотруєння — також Держпродспоживслужба.']},
+{id:'em-fire',title:'Пожежа / задимлення в корпусі',refs:'Правила пожежної безпеки в Україні (МВС № 1417), Правила для закладів освіти (МОН № 974), план евакуації закладу.',steps:[
+'Оцінити обстановку; негайно викликати 101 (назвати адресу корпусу, поверх, що горить, своє прізвище); увімкнути систему оповіщення / подати сигнал «Увага всім!».',
+'Оголосити евакуацію за планом: викладачі виводять групи за маршрутами зі списками; ліфтами не користуватися; не повертатися за речами.',
+'Вимкнути електроенергію (крім систем протипожежного захисту) та вентиляцію; зачинити вікна й двері без замикання на ключ.',
+'Зустріти пожежно-рятувальні підрозділи: повідомити про людей, осередок, планування; передати плани евакуації.',
+'Перекличка на місці збору за списками груп/підрозділів; доповідь керівнику гасіння та директору про відсутніх.',
+'Первинні засоби пожежогасіння — лише на початковій стадії та без ризику для життя; ЛВЖ і електрообладнання водою не гасити (ВВК/порошкові вогнегасники, пісок).',
+'Не повертатися до будівлі до дозволу ДСНС; організувати облік постраждалих і домедичну допомогу.',
+'Доповідь засновнику та ДСНС; огляд, акт; якщо є потерпілі — розслідування за Порядком № 337 / Положенням № 659.']},
+{id:'em-air',title:'Сигнал «Повітряна тривога»',refs:'Кодекс цивільного захисту, наказ МВС № 579 (ред. 2025), спільний наказ МВС/МОН № 685/1013, локальна інструкція коледжу.',steps:[
+'Сигнал: сирени, застосунок «Повітряна тривога», офіційні канали, повідомлення адміністрації. Сигнал не ігнорується ніким.',
+'Негайно припинити заняття; організовано, без паніки, шикувати групу; викладач бере список групи та аптечку; студенти — воду й телефони.',
+'Рух до укриття за затвердженим маршрутом (покажчики), сходами, колоною без бігу; чергові на поверхах спрямовують; людям з інвалідністю — супровід.',
+'В укритті: перекличка за списком, доповідь відповідальному за укриття про відсутніх; розміщення за планом; вода й аптечка напоготові.',
+'Якщо тривога застала зненацька і укриття недосяжне — правило «двох стін»: внутрішній коридор/тамбур без вікон, подалі від скління; сісти/лягти нижче рівня вікон, закрити голову.',
+'Залишатися в укритті до офіційного сигналу «Відбій повітряної тривоги»; не виходити «бо тихо».',
+'Після відбою: організоване повернення, огляд приміщень і території; підозрілі предмети/уламки — не чіпати, 101/102.',
+'Зафіксувати час тривоги та укриття в журналі; за потреби скоригувати розклад; психологічна підтримка студентів.']}
+];
+
+/* ================= ЦИВІЛЬНИЙ ЗАХИСТ ================= */
+const CIV={
+scenarios:[
+{id:'lesson',title:'Під час занять',steps:[
+'За сигналом тривоги викладач негайно припиняє заняття, шикує групу, бере журнал/список та аптечку.',
+'Організований перехід до укриття за маршрутом: без бігу, колоною; відповідальні на поверхах контролюють потік; ліфти заборонені.',
+'В укритті — перекличка за списком; староста доповідає відповідальному за укриття про присутніх/відсутніх.',
+'Очікування відбою: стежити за офіційними повідомленнями; вода, аптечка, зв’язок напоготові; правила поведінки — на стенді.',
+'Якщо часу дістатися немає — правило «двох стін», внутрішні приміщення без вікон; не залишатися біля скління.',
+'Після відбою — організоване повернення за командою адміністрації; огляд кабінету перед відновленням занять.']},
+{id:'break',title:'Під час перерви',steps:[
+'Усі прямують до укриття за покажчиками; чергові викладачі та адміністрація спрямовують потоки на поверхах.',
+'Не повертатися до кабінетів за речами; не користуватися ліфтом; не скупчуватися біля виходів.',
+'Куратори/старости формують групи в укритті, проводять перекличку та доповідають про відсутніх відповідальному.',
+'Відповідальний за укриття перевіряє освітлення, воду, аптечку; фіксує час входу людей.',
+'Вихід — лише після сигналу «Відбій» та дозволу адміністрації; за наявності підозрілих предметів — 101/102.']},
+{id:'lpz',title:'Під час практики в лікарні',steps:[
+'Студенти підпорядковуються плану ЦЗ медичного закладу; маршрут до укриття ЛПЗ вивчається в 1-й день практики (інструктаж).',
+'За тривогою — припинити маніпуляції у безпечному стані за вказівкою медперсоналу; відійти від вікон, скління, обладнання, що може впасти.',
+'Організований перехід до укриття ЛПЗ; пацієнтів переміщує персонал за планом; студенти допомагають лише за вказівкою персоналу.',
+'Якщо укриття недосяжне — правило «двох стін» (коридор/тамбур без вікон), сісти/лягти нижче рівня вікон.',
+'Перекличка групи; доповідь керівнику практики від коледжу та завідувачу відділення; про інциденти — інженеру з ОП.',
+'Після відбою — повернення за розпорядженням адміністрації ЛПЗ; відновлення практики за згодою керівника.']}],
+cards:[
+{id:'shelter-req',icon:'shield',title:'Вимоги до облаштування укриття (МВС № 579, ред. 2025)',items:[
+'Паспорт/облікова картка, наказ про відповідального та порядок використання; облік місткості (≥0,5 м² на особу).',
+'Не менше двох виходів для містких укриттів; двері відчиняються вільно; доступ 24/7 (ключі у чергового).',
+'Вентиляція (природна/примусова); захист від підтоплення; справні несучі конструкції.',
+'Робоче та аварійне освітлення: акумуляторні лампи, ліхтарі, запас батарейок.',
+'Питна вода ~3 л/добу на особу (запас на 2–3 доби) + технічна вода; марковані ємності, графік оновлення.',
+'Туалети/біотуалети, засоби гігієни; місця для сидіння/лежання; вільні проходи.',
+'Аптечка + турнікети й гемостатичні засоби; вогнегасники, пісок, інструмент (лом, лопата).',
+'Зв’язок: телефон/радіо на батарейках, павербанки; стенд з правилами та екстреними номерами.',
+'Щомісячні огляди з записом у журналі; акт готовності до навчального року; тренування зі студентами.',
+'Резервний маршрут/укриття на випадок недоступності основного; покажчики по всьому маршруту.']},
+{id:'bag',icon:'backpack',title:'Тривожна валізка (особиста)',items:[
+'Копії документів у водостійкому пакеті + готівка дрібними купюрами.',
+'Вода 1–2 л та їжа тривалого зберігання (батончики, консерви, горіхи).',
+'Аптечка + індивідуальні ліки із запасом і записом дозувань.',
+'Ліхтарик (налобний) + запасні батарейки; павербанк і кабелі.',
+'Радіоприймач на батарейках для офіційних повідомлень.',
+'Свисток для подачі сигналу; мультитул, скотч, рукавички.',
+'Тепла одежа/дощовик, змінна білизна, термоковдра.',
+'Засоби гігієни, вологі серветки, респіратор/маска.',
+'Список контактів родичів і екстрених служб (паперовий).']},
+{id:'aid',icon:'briefcase-medical',title:'Аптечка укриття / тривожна медсумка',items:[
+'Турнікети/джгути (2 шт.) + маркер для часу накладання.',
+'Гемостатичний бинт/серветки; бинти стерильні та еластичні.',
+'Марлеві серветки, пластирі різних розмірів, оклюзійна наліпка (за наявності підготовки).',
+'Антисептик (хлоргексидин/повідин-йод), спиртові серветки, стерильний фізрозчин.',
+'Ножиці, пінцет, шпильки; нітрилові рукавички (кілька пар).',
+'Ізотермічне покривало; мішок Амбу/маска для ШВЛ — для підготовлених.',
+'Знеболювальне, антигістамінне, регідратація; особисті ліки — підписані.',
+'Журнал використання з поповненням після кожного застосування.']},
+{id:'mine',icon:'bomb',title:'Мінна безпека: правило «Не підходь! Не чіпай! Телефонуй 101!»',items:[
+'Не наближайся, не торкайся, не пересувай підозрілі предмети: ВНП, уламки ракет/дронів, «іграшки», пакети, коробки.',
+'Відійди на безпечну відстань (орієнтовно 300 м) тим самим шляхом; лише потім телефонуй 101 або 102.',
+'Не користуйся телефоном/рацією безпосередньо біля предмета.',
+'Познач небезпечну зону з безпечної відстані, попередь людей, не допускай нікого до предмета.',
+'Не заходь на покинуті позиції, узбіччя, лісосмуги з ознаками мінування; рухайся лише перевіреними маршрутами.',
+'Побачив розтяжку/дріт — зупинись, не чіпай, відійди тим самим маршрутом, повідом дорослих/ДСНС.',
+'Фото/геолокацію для служб — лише з безпечної відстані; до прибуття ДСНС — очікування в укритті.',
+'Проводь заняття з мінної безпеки зі студентами щонайменше раз на семестр.']}
+]};
+
+/* ================= ЗБІРКА ТЕКСТІВ ДОКУМЕНТІВ ================= */
+const numList=(arr,n)=>arr.map((s,j)=>n+'.'+(j+1)+'. '+s).join('\n');
+const signBlock='\n\nДиректор        ____________________        (власне ім’я ПРІЗВИЩЕ)\n\nЗ наказом ознайомлені:\n____________________    ____________    «___» __________ 20___ р.\n____________________    ____________    «___» __________ 20___ р.';
+const approveHead='ЗАТВЕРДЖЕНО\nНаказ '+SHORT+'\n«___» ____________ 20___ р. № ______\n\n';
+function buildOrder(o){return COLLEGE+'\n\nНАКАЗ\n\n«___» ____________ 20___ р.        м. Шостка        № ______\n\n'+o.title+'\n\n'+o.preamble+'\n\nНАКАЗУЮ:\n\n'+o.points.map((p,i)=>(i+1)+'. '+p).join('\n\n')+signBlock}
+function buildReg(r){return approveHead+'ПОЛОЖЕННЯ\n'+r.title+'\n\n'+r.sections.map((s,i)=>(i+1)+'. '+s.h.toUpperCase()+'\n'+numList(s.items,i+1)).join('\n\n')+'\n\nПОГОДЖЕНО: профспілковий комітет, протокол № ___ від «___» ________ 20___ р.'}
+function buildIOP(o){return approveHead+(o.head||'ІНСТРУКЦІЯ З ОХОРОНИ ПРАЦІ')+'\n'+o.t+'\nІОП-____-20___\n\n1. ЗАГАЛЬНІ ПОЛОЖЕННЯ\n'+numList(o.general,1)+'\n\n2. ВИМОГИ БЕЗПЕКИ ПЕРЕД ПОЧАТКОМ РОБОТИ\n'+numList(o.before,2)+'\n\n3. ВИМОГИ БЕЗПЕКИ ПІД ЧАС ВИКОНАННЯ РОБОТИ\n'+numList(o.during,3)+'\n\n4. ВИМОГИ БЕЗПЕКИ ПІСЛЯ ЗАКІНЧЕННЯ РОБОТИ\n'+numList(o.after,4)+'\n\n5. ВИМОГИ БЕЗПЕКИ В АВАРІЙНИХ СИТУАЦІЯХ\n'+numList(o.emergency,5)+'\n\nРозробив: інженер з охорони праці ____________________\nПОГОДЖЕНО: профспілковий комітет, протокол № ___ від «___» ________ 20___ р.\n\nІнструкція переглядається не рідше 1 разу на 5 років (для робіт з підвищеною небезпекою — 1 раз на 3 роки), а також при зміні НПА чи обладнання.'}
+const DOCMAP={};
+ORD.forEach(o=>DOCMAP[o.id]={k:'ord',o,label:o.title,meta:'Наказ · шаблон для затвердження'});
+REG.forEach(o=>DOCMAP[o.id]={k:'reg',o,label:'Положення '+o.title,meta:'Положення · структура + зміст'});
+IOP.forEach(o=>DOCMAP[o.id]={k:'iop',o,label:(o.head?'Інструкція з електробезпеки ':'Інструкція з ОП ')+o.t,meta:'ІОП · 5 розділів за НПАОП 0.00-4.15-98'});
+FRM.forEach(o=>DOCMAP[o.id]={k:'frm',o,label:o.title,meta:'Форма · готовий бланк'});
+function docText(id){const d=DOCMAP[id];if(!d)return'';if(d.k==='ord')return buildOrder(d.o);if(d.k==='reg')return buildReg(d.o);if(d.k==='iop')return buildIOP(d.o);return d.o.text}
+
+/* ================= ДРУК ================= */
+function wrapPrint(title,body){return '<div class="p-wrap"><div class="p-college">'+esc(COLLEGE)+'</div><div class="p-title">'+esc(title)+'</div><div class="p-meta">Робочий кабінет інженера з ОП · сформовано '+dateStr+'</div>'+body+'</div>'}
+function doPrint(html){$('#printRoot').innerHTML=html;window.print()}
+function jTablePrint(j){let h='<table class="p-table"><thead><tr>'+j.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>';h+='<tr>'+j.sample.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>';for(let r=0;r<3;r++){h+='<tr>'+j.cols.map(()=>'<td>&nbsp;</td>').join('')+'</tr>'}h+='</tbody></table>';return h}
+
+/* ================= МОДАЛЬНІ ВІКНА ================= */
+let modalState={text:null,printHtml:null};
+function openModal(o){modalState={text:o.text||null,printHtml:o.printHtml||wrapPrint(o.title,'<div>'+o.html+'</div>')};$('#mTitle').textContent=o.title;$('#mBody').innerHTML=o.html;$('#mCopy').classList.toggle('hidden',!o.text);$('#mOverlay').classList.remove('hidden');document.body.style.overflow='hidden';refreshIcons();$('#mBody').scrollTop=0}
+function closeModal(){$('#mOverlay').classList.add('hidden');document.body.style.overflow=''}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('Скопійовано в буфер обміну')).catch(()=>fallbackCopy(t))}else fallbackCopy(t)}
+function fallbackCopy(t){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Скопійовано')}catch(e){toast('Не вдалося скопіювати')}ta.remove()}
+function openDoc(id){const d=DOCMAP[id];if(!d)return;const t=docText(id);openModal({title:d.label,html:'<pre class="docpre">'+esc(t)+'</pre>',text:t,printHtml:'<div class="p-wrap"><pre class="p-pre">'+esc(t)+'</pre></div>'})}
+function openJournal(id){const j=JRN.find(x=>x.id===id);if(!j)return;
+const tbl='<div class="overflow-x-auto mt-3"><table class="jtable"><thead><tr>'+j.cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody><tr class="bg-med-50 dark:bg-med-950/40">'+j.sample.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr><tr>'+j.cols.map(()=>'<td class="text-slate-300 dark:text-slate-600">…</td>').join('')+'</tr></tbody></table></div>';
+const html='<div class="badge bg-med-100 dark:bg-med-950 text-med-700 dark:text-med-300">'+esc(j.basis)+'</div>'+tbl+'<p class="text-xs text-slate-500 mt-3"><b>Примітки:</b> '+esc(j.note)+'</p><p class="text-xs text-slate-400 mt-1">Виділений рядок — зразок заповнення. На друк виводяться графи + зразок + 3 порожні рядки.</p>';
+const text=j.title+'\n'+j.basis+'\n\nГрафи: '+j.cols.join(' | ')+'\nПриклад: '+j.sample.join(' | ')+'\n\n'+j.note;
+openModal({title:j.title,html,text,printHtml:wrapPrint(j.title,'<div class="p-note"><b>Підстава:</b> '+esc(j.basis)+'</div>'+jTablePrint(j)+'<div class="p-note"><b>Примітки:</b> '+esc(j.note)+'</div><div class="p-sign">Відповідальний за ведення журналу: ____________________        Аркуші пронумеровано, прошнуровано та скріплено.</div>')})}
+function openEmg(id){const e=EMG.find(x=>x.id===id);if(!e)return;
+const html='<ol class="space-y-3">'+e.steps.map((s,i)=>'<li class="flex gap-3"><span class="h-6 w-6 shrink-0 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center mt-0.5">'+(i+1)+'</span><span class="text-sm leading-relaxed">'+esc(s)+'</span></li>').join('')+'</ol><div class="mt-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs text-slate-500"><b>Підстава:</b> '+esc(e.refs)+'</div>';
+const text=e.title+'\n\n'+e.steps.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\nПідстава: '+e.refs;
+openModal({title:e.title,html,text,printHtml:wrapPrint(e.title,'<ol class="p-ol">'+e.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="p-note"><b>Підстава:</b> '+esc(e.refs)+'</div><div class="p-note">Екстрені номери: 101 · 102 · 103 · 112</div>')})}
+
+/* ================= НАВІГАЦІЯ ================= */
+const SECMETA={dash:'Дашборд інженера',norms:'Нормативно-правова база',docs:'Локальна документація і журнали',train:'Інструктажі та навчання',audit:'Аудит безпеки коледжу',civil:'Воєнний стан і цивільний захист'};
+const state={sec:'dash',nc:'all',nq:'',tab:'orders',civ:'lesson'};
+function closeSidebar(){$('#sidebar').classList.add('-translate-x-full');$('#sback').classList.add('hidden')}
+function go(sec){if(!SECMETA[sec])sec='dash';state.sec=sec;$$('section[data-sec]').forEach(s=>s.classList.toggle('hidden',s.dataset.sec!==sec));$('#secTitle').textContent=SECMETA[sec];$$('.navlink').forEach(b=>b.classList.toggle('nav-on',b.dataset.go===sec));closeSidebar();window.scrollTo({top:0});try{history.replaceState(null,'','#'+sec)}catch(e){}}
+function flash(sel){const el=document.querySelector(sel);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}
+
+/* ================= РЕНДЕР: НОРМИ ================= */
+function statusBadge(n){let h='';if(n.status==='active')h+='<span class="badge bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Чинний</span>';if(n.status==='future')h+='<span class="badge bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300">Набуде чинності</span>';if(n.status==='archive')h+='<span class="badge bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Архів</span>';if(n.hot)h+=' <span class="badge bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">Важливо</span>';return h}
+function renderNormChips(){const cats=['all','law','kmu','mon','moz','local'];$('#normChips').innerHTML=cats.map(c=>'<button class="chip '+(state.nc===c?'chip-on':'chip-off')+'" data-chip="'+c+'">'+(c==='all'?'Усі':CATLBL[c])+'</button>').join('')}
+function renderNorms(){renderNormChips();const q=state.nq;const list=N.filter(n=>(state.nc==='all'||n.cat===state.nc)&&(!q||(n.title+' '+n.num+' '+n.desc).toLowerCase().includes(q)));
+$('#normGrid').innerHTML=list.map(n=>{
+const foot=n.url?'<a class="btn btn-p !py-1.5 mt-3 w-full" href="'+n.url+'" target="_blank" rel="noopener"><i data-lucide="external-link" class="h-4 w-4"></i>zakon.rada.gov.ua</a>':'<button class="btn btn-p !py-1.5 mt-3 w-full" data-local="'+n.local+'"><i data-lucide="folder-open" class="h-4 w-4"></i>Відкрити шаблони</button>';
+return '<div class="card p-4 flex flex-col" id="norm-'+n.id+'"><div class="flex items-center gap-2 flex-wrap"><span class="badge bg-med-100 dark:bg-med-950 text-med-700 dark:text-med-300">'+CATLBL[n.cat]+'</span>'+statusBadge(n)+'</div><div class="font-bold text-sm mt-2 leading-snug">'+esc(n.title)+'</div><div class="text-[11px] text-slate-400 mt-1">'+esc(n.num)+'</div><p class="text-[13px] text-slate-500 dark:text-slate-400 mt-2 flex-1">'+esc(n.desc)+'</p>'+foot+'</div>'}).join('')||'<div class="card p-6 text-sm text-slate-500 col-span-full">Нічого не знайдено. Змініть фільтр або запит.</div>';
+refreshIcons()}
+
+/* ================= РЕНДЕР: ДОКУМЕНТИ ================= */
+const TABS=[['orders','Накази','file-text'],['regs','Положення','book-open'],['iops','Інструкції з ОП','list-checks'],['journals','Журнали','notebook-pen'],['forms','Акти та програми','clipboard-check']];
+function renderDocs(){$('#docsTabs').innerHTML=TABS.map(t=>'<button class="chip '+(state.tab===t[0]?'chip-on':'chip-off')+'" data-tab="'+t[0]+'"><span class="inline-flex items-center gap-1.5">'+t[2]+' · '+t[1]+'</span></button>').join('').replace(/file-text ·/g,'').replace(/book-open ·/g,'').replace(/list-checks ·/g,'').replace(/notebook-pen ·/g,'').replace(/clipboard-check ·/g,'');
+let rows='';
+if(state.tab==='journals'){rows=JRN.map(j=>docRow(j.id,j.title,j.basis,'notebook-pen','jrn')).join('')}
+else{const ids=state.tab==='orders'?ORD.map(o=>o.id):state.tab==='regs'?REG.map(o=>o.id):state.tab==='iops'?IOP.map(o=>o.id):FRM.map(o=>o.id);
+rows=ids.map(id=>{const d=DOCMAP[id];const icon=state.tab==='orders'?'file-text':state.tab==='regs'?'book-open':state.tab==='iops'?'list-checks':'clipboard-check';const btn=state.tab==='regs'?'Переглянути структуру':'Згенерувати бланк';return docRow(id,d.label,d.meta,icon,'doc',btn)}).join('')}
+$('#docsList').innerHTML=rows;refreshIcons()}
+function docRow(id,title,meta,icon,kind,btn){const attr=kind==='jrn'?'data-jrn="'+id+'"':'data-doc="'+id+'"';const label=kind==='jrn'?'Зразок граф':(btn||'Переглянути');return '<div class="card p-4 flex flex-col sm:flex-row sm:items-center gap-3"><span class="h-10 w-10 shrink-0 rounded-xl bg-med-100 dark:bg-med-950 text-med-600 flex items-center justify-center"><i data-lucide="'+icon+'" class="h-5 w-5"></i></span><div class="flex-1 min-w-0"><div class="font-semibold text-sm leading-snug">'+esc(title)+'</div><div class="text-[11px] text-slate-400 mt-0.5">'+esc(meta)+'</div></div><button class="btn btn-p !py-1.5 shrink-0" '+attr+'><i data-lucide="eye" class="h-4 w-4"></i>'+label+'</button></div>'}
+
+/* ================= РЕНДЕР: НАВЧАННЯ ================= */
+function renderTrn(){$('#trnBody').innerHTML=TRN.map(r=>'<tr><td class="font-bold text-med-700 dark:text-med-300">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td></tr>').join('')}
+function renderCalcSelect(){$('#calcPos').innerHTML='<option value="">— оберіть посаду —</option>'+POS.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');const saved=store.get('opcalc',null);if(saved){$('#calcPos').value=saved.p||'';$('#calcDate').value=saved.d||''}renderCalcOut()}
+function renderCalcOut(){const pid=$('#calcPos').value,dv=$('#calcDate').value;const out=$('#calcOut');store.set('opcalc',{p:pid,d:dv});const p=POS.find(x=>x.id===pid);
+if(!p){out.innerHTML='<div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-sm text-slate-500">Оберіть посаду — система покаже періодичність повторного інструктажу, групу з електробезпеки, ЗІЗ та вимоги до медогляду. Дата інструктажу дозволить обчислити наступний строк.</div>';updateDash();return}
+let dateBlock='';
+if(p.rep>0){if(dv){const last=new Date(dv+'T00:00:00');const next=addMonths(last,p.rep);const days=Math.ceil((next-new Date())/86400000);let cls='bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300',txt='у нормі';if(days<0){cls='bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300';txt='ПРОСТРОЧЕНО на '+Math.abs(days)+' дн.'}else if(days<=30){cls='bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300';txt='спливає через '+days+' дн.'}
+dateBlock='<div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 mt-3"><div class="lbl">Наступний повторний інструктаж</div><div class="flex items-center gap-2 mt-1 flex-wrap"><span class="font-bold">'+next.toLocaleDateString('uk-UA')+'</span><span class="badge '+cls+'">'+txt+'</span></div></div>'}else{dateBlock='<div class="text-xs text-slate-400 mt-3">Вкажіть дату останнього повторного інструктажу, щоб обчислити наступний строк.</div>'}}
+const repTxt=p.rep>0?('кожні '+p.rep+' міс.'+(p.rep===3?' (роботи з підвищеною небезпекою)':'')):'Для здобувачів: вступний — до початку н.р.; повторний з БЖД — щосеместру; первинний/цільовий — за подією';
+const row=(l,v)=>'<div class="py-2 border-b border-slate-100 dark:border-slate-800 last:border-0"><div class="lbl">'+l+'</div><div class="text-sm mt-0.5">'+esc(v)+'</div></div>';
+out.innerHTML='<div class="p-4 rounded-xl bg-med-50 dark:bg-med-950/40 border border-med-200 dark:border-med-900"><div class="font-bold text-sm">'+esc(p.name)+'</div>'+row('Повторний інструктаж',repTxt)+row('Електробезпека',p.el)+row('ЗІЗ',p.ziz)+row('Медогляд',p.med)+row('Примітка',p.note)+'</div>'+dateBlock;
+updateDash()}
+
+/* ================= РЕНДЕР: АУДИТ ================= */
+function chkArr(id){return store.get('chk-'+id,[])}
+function renderAudit(){$('#auditGrid').innerHTML=CHK.map(c=>{const done=chkArr(c.id);const pct=Math.round(done.length/c.items.length*100);
+return '<div class="card p-5" id="chk-card-'+c.id+'"><div class="flex items-start gap-3"><span class="h-10 w-10 shrink-0 rounded-xl bg-med-100 dark:bg-med-950 text-med-600 flex items-center justify-center"><i data-lucide="'+c.icon+'" class="h-5 w-5"></i></span><div class="flex-1"><div class="font-bold text-sm leading-snug">'+esc(c.title)+'</div><div class="text-[11px] text-slate-400 mt-0.5">'+esc(c.desc)+'</div></div></div><div class="flex items-center gap-3 mt-4"><div class="flex-1 h-2.5 rounded-full bg-slate-200 dark:bg-slate-800"><div id="bar-'+c.id+'" class="h-2.5 rounded-full bg-med-500 transition-all duration-500" style="width:'+pct+'%"></div></div><span id="bartxt-'+c.id+'" class="text-xs font-bold whitespace-nowrap">'+done.length+' / '+c.items.length+' ('+pct+'%)</span></div><div class="space-y-2 mt-4">'+c.items.map((it,i)=>{const on=done.includes(i);return '<label class="flex items-start gap-3 cursor-pointer"><input type="checkbox" data-ci="'+c.id+'" data-i="'+i+'" '+(on?'checked':'')+' class="mt-0.5 h-5 w-5 shrink-0 accent-teal-600"><span class="chk-txt text-[13px] leading-snug '+(on?'line-through text-slate-400':'')+'">'+esc(it.t)+(it.ref?' <span class="text-[10px] text-slate-400 no-underline">('+esc(it.ref)+')</span>':'')+'</span></label>'}).join('')+'</div><div class="flex gap-2 mt-4"><button class="btn btn-p !py-1.5 flex-1" data-printchk="'+c.id+'"><i data-lucide="printer" class="h-4 w-4"></i>Експорт / Друк</button><button class="btn btn-o !py-1.5" data-reset="'+c.id+'"><i data-lucide="rotate-ccw" class="h-4 w-4"></i>Скинути</button></div></div>'}).join('');refreshIcons()}
+function updateBar(id){const c=CHK.find(x=>x.id===id);const done=chkArr(id);const pct=Math.round(done.length/c.items.length*100);$('#bar-'+id).style.width=pct+'%';$('#bartxt-'+id).textContent=done.length+' / '+c.items.length+' ('+pct+'%)'}
+function printChk(id){const c=CHK.find(x=>x.id===id);const done=chkArr(id);const pct=Math.round(done.length/c.items.length*100);
+let h='<table class="p-table"><thead><tr><th style="width:4%">№</th><th>Захід / вимога</th><th style="width:12%">Виконано</th><th style="width:22%">Примітка</th></tr></thead><tbody>';
+c.items.forEach((it,i)=>{h+='<tr><td>'+(i+1)+'</td><td>'+esc(it.t)+(it.ref?' <i>('+esc(it.ref)+')</i>':'')+'</td><td style="text-align:center;font-size:13px">'+(done.includes(i)?'☑':'☐')+'</td><td></td></tr>'});
+h+='</tbody></table><div class="p-note"><b>Результат:</b> виконано '+done.length+' із '+c.items.length+' пунктів ('+pct+'%).</div><div class="p-sign">Перевірку провів: ____________________        «___» __________ 20___ р.<br><br>Відповідальний за усунення зауважень: ____________________        Строк: ____________</div>';
+doPrint(wrapPrint('Чек-лист: '+c.title,h))}
+
+/* ================= РЕНДЕР: ЦЗ ================= */
+function renderCivil(){$('#civTabs').innerHTML=CIV.scenarios.map(s=>'<button class="chip '+(state.civ===s.id?'chip-on':'chip-off')+'" data-civtab="'+s.id+'">'+esc(s.title)+'</button>').join('');
+const s=CIV.scenarios.find(x=>x.id===state.civ);
+$('#civScenario').innerHTML='<div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900"><ol class="space-y-2.5">'+s.steps.map((st,i)=>'<li class="flex gap-3"><span class="h-6 w-6 shrink-0 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center mt-0.5">'+(i+1)+'</span><span class="text-sm leading-relaxed">'+esc(st)+'</span></li>').join('')+'</ol><div class="text-xs text-slate-500 mt-3">Завжди: сигнал «Відбій» — лише офіційний; вихід з укриття — за командою адміністрації.</div></div>';
+$('#civCards').innerHTML=CIV.cards.map(c=>'<div class="card p-5" id="civ-'+c.id+'"><h3 class="h2 !text-base"><i data-lucide="'+c.icon+'" class="h-5 w-5 text-med-600"></i>'+esc(c.title)+'</h3><ul class="text-[13px] mt-3 space-y-1.5 list-disc ml-5 text-slate-600 dark:text-slate-300">'+c.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>'+(c.id==='shelter-req'?'<button class="btn btn-p !py-1.5 mt-4 w-full" data-go="audit" data-scroll="chk-card-shelter"><i data-lucide="clipboard-check" class="h-4 w-4"></i>Перейти до чек-листа укриття</button>':'')+'</div>').join('')+
+'<div class="card p-5" id="civ-warning"><h3 class="h2 !text-base"><i data-lucide="shield-alert" class="h-5 w-5 text-rose-500"></i>Раннє попередження та евакуація при загрозі нападу (МВС/МОН № 685/1013)</h3><ul class="text-[13px] mt-3 space-y-1.5 list-disc ml-5 text-slate-600 dark:text-slate-300"><li>Порядок визначає реагування поліції, ДСНС і закладу на загрозу/напад (озброєний напад, вибухівка, захоплення заручників); є зміни 2025 року.</li><li>Рівні реагування: «Загроза» — попередження, посилення пропускного режиму; «Небезпека» — екстрена евакуація або укриття/локдаун за обстановкою.</li><li>Сигнал «Увага всім!» + конкретне голосове повідомлення: маршрут евакуації або замикання кабінетів.</li><li>Локдаун: замкнути двері, вимкнути світло і звук телефонів, відійти від дверей та вікон, тиша; не відчиняти на незнайомі голоси; очікувати поліцію.</li><li>Негайно 102; адміністрація сповіщає засновника; зустріти поліцію, передати плани приміщень.</li><li>Тренування за сценаріями — не рідше 2 разів на рік; персонал ознайомлений з тривожними кнопками та каналами оповіщення.</li></ul></div>';
+refreshIcons()}
+
+/* ================= РЕНДЕР: ДАШБОРД ================= */
+function renderCal(){const m=now.getMonth();$('#calGrid').innerHTML=ACAD.map(i=>{const c=CAL[i];const cur=i===m;return '<div id="cal-'+i+'" class="p-3.5 rounded-xl border '+(cur?'border-med-500 ring-2 ring-med-500/30 bg-med-50 dark:bg-med-950/40':'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40')+'"><div class="flex items-center justify-between"><span class="font-bold text-sm">'+c.m+'</span>'+(cur?'<span class="badge bg-med-600 text-white">Зараз</span>':'')+'</div><ul class="text-[12px] mt-2 space-y-1.5 list-disc ml-4 text-slate-600 dark:text-slate-300">'+c.e.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div>'}).join('')}
+function renderLegal(){$('#legalNews').innerHTML=N.filter(n=>n.hot).map(n=>'<div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-700"><div class="flex-1 min-w-0"><div class="flex gap-2 flex-wrap">'+statusBadge(n)+'</div><div class="text-sm font-semibold mt-1 leading-snug">'+esc(n.title)+'</div><div class="text-xs text-slate-500 mt-0.5">'+esc(n.desc)+'</div></div><a class="btn btn-o !py-1.5 shrink-0" href="'+n.url+'" target="_blank" rel="noopener"><i data-lucide="external-link" class="h-4 w-4"></i>Текст</a></div>').join('');refreshIcons()}
+function updateDash(){const m=now.getMonth();$('#wUrgent').textContent=CAL[m].e.length;$('#wUrgentSub').textContent='заходів · '+CAL[m].m;
+$('#wNorms').textContent=N.filter(n=>n.cat!=='local').length;
+const saved=store.get('opcalc',null);let sub='повторний — раз на 6 міс. (3 — підвищена небезпека)';
+if(saved&&saved.p&&saved.d){const p=POS.find(x=>x.id===saved.p);if(p&&p.rep>0){const next=addMonths(new Date(saved.d+'T00:00:00'),p.rep);const days=Math.ceil((next-new Date())/86400000);sub='наступний повторний: '+next.toLocaleDateString('uk-UA')+(days<0?' (прострочено!)':' (через '+days+' дн.)')}}
+$('#wInstrSub').textContent=sub;
+const sh=CHK.find(c=>c.id==='shelter');const pct=Math.round(chkArr('shelter').length/sh.items.length*100);$('#wShelter').textContent=pct+'%';$('#wShelterBar').style.width=pct+'%'}
+
+/* ================= ГЛОБАЛЬНИЙ ПОШУК ================= */
+const IDX=[];
+N.forEach(n=>IDX.push({label:n.title,sub:CATLBL[n.cat],act:{t:'norm',id:n.id},text:(n.title+' '+n.num+' '+n.desc).toLowerCase()}));
+Object.values(DOCMAP).forEach(d=>IDX.push({label:d.label,sub:d.meta,act:{t:'doc',id:d.o.id},text:(d.label+' '+d.meta).toLowerCase()}));
+JRN.forEach(j=>IDX.push({label:j.title,sub:'Журнал · зразок граф',act:{t:'jrn',id:j.id},text:(j.title+' '+j.basis).toLowerCase()}));
+EMG.forEach(e=>IDX.push({label:e.title,sub:'Аварійний алгоритм',act:{t:'emg',id:e.id},text:(e.title+' '+e.steps.join(' ')).toLowerCase()}));
+CHK.forEach(c=>IDX.push({label:c.title,sub:'Чек-лист аудиту',act:{t:'chk',id:c.id},text:(c.title+' '+c.items.map(i=>i.t).join(' ')).toLowerCase()}));
+POS.forEach(p=>IDX.push({label:p.name,sub:'Калькулятор інструктажів',act:{t:'pos',id:p.id},text:(p.name+' '+p.note).toLowerCase()}));
+CIV.scenarios.forEach(s=>IDX.push({label:'Тривога: '+s.title,sub:'Пам’ятка ЦЗ',act:{t:'civ',id:s.id},text:(s.title+' '+s.steps.join(' ')).toLowerCase()}));
+CIV.cards.forEach(c=>IDX.push({label:c.title,sub:'Пам’ятка ЦЗ',act:{t:'civcard',id:c.id},text:(c.title+' '+c.items.join(' ')).toLowerCase()}));
+CAL.forEach((c,i)=>IDX.push({label:c.m+' — календар ОП',sub:'Календар-нагадувач',act:{t:'cal',i},text:(c.m+' '+c.e.join(' ')).toLowerCase()}));
+TRN.forEach(r=>IDX.push({label:r[0]+' інструктаж',sub:'Шпаргалка-таблиця',act:{t:'trn'},text:r.join(' ').toLowerCase()}));
+let lastRes=[],searchT=null;
+function hl(text,q){const i=text.toLowerCase().indexOf(q);if(i<0)return esc(text);return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length))}
+function doSearch(q){const box=$('#searchRes');if(q.length<2){box.classList.add('hidden');return}
+lastRes=IDX.filter(x=>x.text.includes(q)).slice(0,12);
+box.innerHTML=lastRes.length?lastRes.map((r,i)=>'<button class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-med-50 dark:hover:bg-slate-800 transition" data-si="'+i+'"><div class="text-sm font-medium leading-snug">'+hl(r.label,q)+'</div><div class="text-[11px] text-slate-400 mt-0.5">'+esc(r.sub)+'</div></button>').join(''):'<div class="px-3 py-3 text-sm text-slate-500">Нічого не знайдено за запитом «'+esc(q)+'»</div>';
+box.classList.remove('hidden')}
+function runAction(a){switch(a.t){
+case'norm':go('norms');state.nc='all';state.nq='';$('#normSearch').value='';renderNorms();setTimeout(()=>flash('#norm-'+a.id),80);break;
+case'doc':go('docs');state.tab=DOCMAP[a.id].k==='ord'?'orders':DOCMAP[a.id].k==='reg'?'regs':DOCMAP[a.id].k==='iop'?'iops':'forms';renderDocs();openDoc(a.id);break;
+case'jrn':go('docs');state.tab='journals';renderDocs();openJournal(a.id);break;
+case'emg':openEmg(a.id);break;
+case'chk':go('audit');setTimeout(()=>flash('#chk-card-'+a.id),80);break;
+case'pos':go('train');$('#calcPos').value=a.id;renderCalcOut();setTimeout(()=>flash('#calcCard'),80);break;
+case'civ':go('civil');state.civ=a.id;renderCivil();break;
+case'civcard':go('civil');setTimeout(()=>flash('#civ-'+a.id),80);break;
+case'cal':go('dash');setTimeout(()=>flash('#cal-'+a.i),80);break;
+case'trn':go('train');setTimeout(()=>flash('#trnCard'),80);break}}
+
+/* ================= ПОДІЇ ================= */
+document.addEventListener('click',e=>{
+const si=e.target.closest('[data-si]');if(si){const r=lastRes[+si.dataset.si];$('#searchRes').classList.add('hidden');$('#gsearch').value='';if(r)runAction(r.act);return}
+const d=e.target.closest('[data-doc]');if(d){openDoc(d.dataset.doc);return}
+const j=e.target.closest('[data-jrn]');if(j){openJournal(j.dataset.jrn);return}
+const em=e.target.closest('[data-emg]');if(em){openEmg(em.dataset.emg);return}
+const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);const sc=g.dataset.scroll;if(sc)setTimeout(()=>flash('#'+sc),120);return}
+const lc=e.target.closest('[data-local]');if(lc){go('docs');state.tab=lc.dataset.local;renderDocs();return}
+const ch=e.target.closest('[data-chip]');if(ch){state.nc=ch.dataset.chip;renderNorms();return}
+const tb=e.target.closest('[data-tab]');if(tb){state.tab=tb.dataset.tab;renderDocs();return}
+const ct=e.target.closest('[data-civtab]');if(ct){state.civ=ct.dataset.civtab;renderCivil();return}
+const rs=e.target.closest('[data-reset]');if(rs){if(confirm('Скинути всі відмітки цього чек-листа?')){store.set('chk-'+rs.dataset.reset,[]);renderAudit();updateDash();toast('Чек-лист скинуто')}return}
+const pc=e.target.closest('[data-printchk]');if(pc){printChk(pc.dataset.printchk);return}
+const ps=e.target.closest('[data-pos]');if(ps){runAction({t:'pos',id:ps.dataset.pos});return}
+if(!e.target.closest('#searchWrap'))$('#searchRes').classList.add('hidden')});
+document.addEventListener('change',e=>{
+const t=e.target;
+if(t.dataset&&t.dataset.ci){const id=t.dataset.ci,i=+t.dataset.i;let arr=chkArr(id);if(t.checked){if(!arr.includes(i))arr.push(i)}else arr=arr.filter(x=>x!==i);store.set('chk-'+id,arr);const sp=t.closest('label').querySelector('.chk-txt');sp.classList.toggle('line-through',t.checked);sp.classList.toggle('text-slate-400',t.checked);updateBar(id);updateDash();return}
+if(t.id==='calcPos'||t.id==='calcDate'){renderCalcOut();return}});
+$('#gsearch').addEventListener('input',e=>{clearTimeout(searchT);const v=e.target.value.trim().toLowerCase();searchT=setTimeout(()=>doSearch(v),130)});
+$('#gsearch').addEventListener('keydown',e=>{if(e.key==='Enter'&&lastRes.length){$('#searchRes').classList.add('hidden');e.target.value='';runAction(lastRes[0].act)}if(e.key==='Escape')$('#searchRes').classList.add('hidden')});
+$('#normSearch').addEventListener('input',e=>{state.nq=e.target.value.trim().toLowerCase();renderNorms()});
+$('#sOpen').addEventListener('click',()=>{$('#sidebar').classList.remove('-translate-x-full');$('#sback').classList.remove('hidden')});
+$('#sClose').addEventListener('click',closeSidebar);
+$('#sback').addEventListener('click',closeSidebar);
+$('#mClose').addEventListener('click',closeModal);
+$('#mOverlay').addEventListener('click',e=>{if(e.target.id==='mOverlay')closeModal()});
+$('#mCopy').addEventListener('click',()=>{if(modalState.text)copyText(modalState.text)});
+$('#mPrint').addEventListener('click',()=>{if(modalState.printHtml)doPrint(modalState.printHtml)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('#searchRes').classList.add('hidden');closeSidebar()}});
+
+/* ================= ТЕМА ================= */
+let theme=store.get('op-theme',(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+function applyTheme(){document.documentElement.classList.toggle('dark',theme==='dark');$('#themeBtn').innerHTML='<i data-lucide="'+(theme==='dark'?'sun':'moon')+'" class="h-5 w-5"></i>';refreshIcons()}
+$('#themeBtn').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';store.set('op-theme',theme);applyTheme()});
+
+/* ================= ІНІЦІАЛІЗАЦІЯ ================= */
+$('#todayStr').textContent=now.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+renderNorms();renderDocs();renderTrn();renderCalcSelect();renderAudit();renderCivil();renderCal();renderLegal();updateDash();
+const h=location.hash.replace('#','');go(SECMETA[h]?h:'dash');
+applyTheme();refreshIcons();
+</script>
+<script>
+/* ================= ОНОВЛЕННЯ 12.2026 =================
+   Диференціація сценаріїв «Повітряна тривога» за рівнями:
+   ЖОВТИЙ (дронова загроза) / ЧЕРВОНИЙ (ракетна, ракетно-дронова, масована дронова).
+   Підстава: постанова КМУ від 04.09.2026 № 1092; рекомендації МОН від 17.09.2026;
+   роз'яснення освітнього омбудсмена від 11.09.2026. */
+(function(){
+if(typeof EMG==='undefined'||typeof N==='undefined'||typeof IDX==='undefined'){console.warn('Патч рівнів: основний скрипт не знайдено');return;}
+
+/* 1. Два алгоритми замість одного em-air */
+const YL={id:'em-air-yellow',color:'bg-amber-400 text-slate-900',
+title:'Повітряна тривога — ЖОВТИЙ рівень (дронова загроза)',
+refs:'Постанова КМУ від 04.09.2026 № 1092 (підп. 3 п. 1); рекомендації МОН від 17.09.2026; роз’яснення освітнього омбудсмена від 11.09.2026.',
+steps:[
+'Сигнал «Повітряна тривога» — ЖОВТИЙ рівень: дронова загроза (БпЛА). Уточніть рівень за офіційними каналами (застосунок, ДСНС, військова адміністрація); сигнал може подаватися диференційовано за районами.',
+'Негайно припиніть освітній процес (підп. 3 п. 1 постанови № 1092). Виняток — заклади з облаштованими захисними спорудами ЦЗ; найпростіше укриття коледжу до них НЕ належить, тому заняття зупиняються.',
+'Викладач організовано шикує групу, бере список групи та аптечку; студенти — воду й телефони; без бігу та паніки.',
+'Перехід до укриття за затвердженим маршрутом, сходами; чергові на поверхах спрямовують потоки; людям з інвалідністю — супровід.',
+'В укритті: перекличка за списком, доповідь відповідальному про відсутніх; за наявності умов — відновлення освітнього процесу в укритті.',
+'Масові заходи (посвята у студенти, вручення дипломів, дні відкритих дверей) призупиняються; продовження в укритті — лише якщо передбачено планом заходу і місткість достатня.',
+'Пам’ятайте: жовтий рівень часто переходить у червоний. Не залишайте укриття до офіційного відбою; примус працівників прямувати на роботу під час тривоги — неприпустимий.',
+'Після відбою: організоване повернення, огляд приміщень і території; уламки/підозрілі предмети — не чіпати, 101/102; зафіксуйте час тривоги в журналі, скоригуйте розклад.']};
+const RD={id:'em-air-red',color:'bg-rose-600 text-white',
+title:'Повітряна тривога — ЧЕРВОНИЙ рівень (ракетна / ракетно-дронова / масована дронова загроза)',
+refs:'Постанова КМУ від 04.09.2026 № 1092; Кодекс цивільного захисту; рекомендації МОН від 17.09.2026; локальна інструкція коледжу.',
+steps:[
+'Сигнал «Повітряна тривога» — ЧЕРВОНИЙ рівень: ракетна, ракетно-дронова або масована дронова загроза. Дійте негайно — час на укриття може бути мінімальним.',
+'Негайно припиніть заняття/захід; шикуйте групу, візьміть список та аптечку; рух до укриття найкоротшим безпечним маршрутом, без ліфтів.',
+'Якщо укриття недосяжне за часом — правило «двох стін»: внутрішній коридор/приміщення без вікон, нижче рівня вікон, подалі від скління; сісти/лягти, закрити голову.',
+'Масові заходи в незахищених приміщеннях або на відкритій території — негайне призупинення та організоване переміщення людей до укриття.',
+'В укритті: перекличка, доповідь про відсутніх; аптечка, вода, зв’язок напоготові; проходи не захаращувати.',
+'Залишайтеся до офіційного сигналу «Відбій повітряної тривоги»; не виходьте «бо тихо»; стежте за офіційними повідомленнями.',
+'Після відбою: повернення лише за командою адміністрації; огляд території; уламки/підозрілі предмети — не наближатися, 101/102.',
+'Запис у журналі тривог; домедична допомога та психологічна підтримка; за постраждалих — алгоритми «НВ зі здобувачем освіти» (Н-Н) / «НВ з працівником» (Н-1).']};
+const ai=EMG.findIndex(e=>e.id==='em-air');
+if(ai>=0)EMG.splice(ai,1,YL,RD);else EMG.push(YL,RD);
+
+/* 2. Нормативна база: КМУ № 1092 + рекомендації МОН */
+if(!N.some(n=>n.id==='kmu-1092')){
+const ki=N.findIndex(n=>n.id==='kmu-337');
+N.splice(ki<0?N.length:ki,0,{id:'kmu-1092',cat:'kmu',num:'№ 1092 від 04.09.2026',
+title:'Деякі питання оптимізації захисту населення та реагування на загрози засобів повітряного нападу',
+desc:'Два рівні сигналу «Повітряна тривога»: жовтий — дронова загроза; червоний — ракетна, ракетно-дронова або масована дронова. За жовтого рівня освітній процес припиняється (виняток — заклади з облаштованими ЗС ЦЗ).',
+url:'https://zakon.rada.gov.ua/laws/show/1092-2026-п',status:'active',hot:true});
+N.splice(N.findIndex(n=>n.id==='kmu-1092')+1,0,{id:'mon-rec-1092',cat:'mon',num:'Рекомендації МОН від 17.09.2026',
+title:'Щодо дій закладів освіти у разі тривог під час проведення масових освітніх і наукових заходів',
+desc:'На виконання КМУ № 1092: призупинення масових заходів за обох рівнів; продовження в укритті — лише за планом і достатньої місткості; місткість укриття визначає граничну кількість учасників.',
+url:'https://mon.gov.ua/news/yak-diiaty-zakladam-osvity-u-razi-tryvoh-pid-chas-provedennia-masovykh-osvitnikh-i-naukovykh-zakhodiv-rekomendatsii-mon',status:'active'});}
+
+/* 3. openEmg з кольором рівня */
+openEmg=function(id){const e=EMG.find(x=>x.id===id);if(!e)return;
+const c=e.color||'bg-rose-600 text-white';
+const html='<ol class="space-y-3">'+e.steps.map((s,i)=>'<li class="flex gap-3"><span class="h-6 w-6 shrink-0 rounded-full '+c+' text-xs font-bold flex items-center justify-center mt-0.5">'+(i+1)+'</span><span class="text-sm leading-relaxed">'+esc(s)+'</span></li>').join('')+'</ol><div class="mt-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-xs text-slate-500"><b>Підстава:</b> '+esc(e.refs)+'</div>';
+const text=e.title+'\n\n'+e.steps.map((s,i)=>(i+1)+'. '+s).join('\n')+'\n\nПідстава: '+e.refs;
+openModal({title:e.title,html,text,printHtml:wrapPrint(e.title,'<ol class="p-ol">'+e.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="p-note"><b>Підстава:</b> '+esc(e.refs)+'</div><div class="p-note">Екстрені номери: 101 · 102 · 103 · 112</div>')})};
+
+/* 4. Дашборд: дві кнопки замість однієї */
+const ob=document.querySelector('[data-emg="em-air"]');
+if(ob){const g=ob.parentElement;g.classList.remove('xl:grid-cols-4');g.classList.add('xl:grid-cols-3');
+ob.outerHTML='<button class="btn !py-3 !justify-start bg-amber-400 text-slate-900 hover:bg-amber-300 font-semibold" data-emg="em-air-yellow"><i data-lucide="bell-ring" class="h-5 w-5"></i>Тривога · ЖОВТИЙ (дрони)</button>'+
+'<button class="btn !py-3 !justify-start bg-red-700 text-white hover:bg-red-800" data-emg="em-air-red"><i data-lucide="rocket" class="h-5 w-5"></i>Тривога · ЧЕРВОНИЙ (ракети)</button>';}
+
+/* 5. Сценарії ЦЗ: згадка обох рівнів */
+const sc=id=>CIV.scenarios.find(s=>s.id===id);
+const L=sc('lesson');if(L)L.steps[0]='За сигналу «Повітряна тривога» БУДЬ-ЯКОГО рівня — жовтого (дрони) чи червоного (ракети/масовані дрони) — викладач негайно припиняє заняття, шикує групу, бере журнал/список та аптечку.';
+const B=sc('break');if(B)B.steps[0]='Сигнал будь-якого рівня (жовтий/червоний) — усі прямують до укриття за покажчиками; чергові викладачі та адміністрація спрямовують потоки на поверхах.';
+const P=sc('lpz');if(P)P.steps[1]='За тривоги (жовтий або червоний рівень) — припинити маніпуляції у безпечному стані за вказівкою медперсоналу; відійти від вікон, скління, обладнання, що може впасти.';
+
+/* 6. Розділ ЦЗ: «Шкала рівнів небезпеки» + порівняльна таблиця */
+const LEVELS_HTML=`
+<div class="card p-5 lg:col-span-2" id="civ-levels">
+  <h3 class="h2 !text-base"><i data-lucide="gauge" class="h-5 w-5 text-med-600"></i>Шкала рівнів небезпеки «Повітряна тривога» — постанова КМУ № 1092 від 04.09.2026</h3>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+    <div class="p-4 rounded-xl border-2 border-amber-400 bg-amber-50 dark:bg-amber-950/30">
+      <span class="badge bg-amber-400 text-slate-900">ЖОВТИЙ РІВЕНЬ</span>
+      <div class="font-bold text-sm mt-2">Дронова загроза (БпЛА)</div>
+      <ul class="text-[13px] mt-2 space-y-1.5 list-disc ml-4 text-slate-700 dark:text-slate-300">
+        <li>Освітній процес <b>припиняється</b> (підп. 3 п. 1 постанови № 1092).</li>
+        <li>Виняток — заклади з облаштованими <b>захисними спорудами ЦЗ</b>; найпростіше укриття коледжу до них не належить.</li>
+        <li>Усі прямують в укриття; за наявності умов заняття продовжуються <b>в укритті</b>.</li>
+        <li>Жовтий рівень часто переходить у червоний — не виходьте до відбою.</li>
+      </ul>
+      <button class="btn !py-1.5 mt-3 w-full bg-amber-400 text-slate-900 hover:bg-amber-300 font-semibold" data-emg="em-air-yellow"><i data-lucide="eye" class="h-4 w-4"></i>Алгоритм рівня / Друк</button>
+    </div>
+    <div class="p-4 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/30">
+      <span class="badge bg-rose-600 text-white">ЧЕРВОНИЙ РІВЕНЬ</span>
+      <div class="font-bold text-sm mt-2">Ракетна / ракетно-дронова / масована дронова загроза</div>
+      <ul class="text-[13px] mt-2 space-y-1.5 list-disc ml-4 text-slate-700 dark:text-slate-300">
+        <li><b>Негайне</b> припинення занять і заходів, екстрений перехід до укриття.</li>
+        <li>Немає часу дістатися — правило <b>«двох стін»</b>, нижче рівня вікон.</li>
+        <li>Масові заходи призупиняються негайно (рекомендації МОН від 17.09.2026).</li>
+        <li>Повернення — лише після офіційного відбою та дозволу адміністрації.</li>
+      </ul>
+      <button class="btn btn-d !py-1.5 mt-3 w-full" data-emg="em-air-red"><i data-lucide="eye" class="h-4 w-4"></i>Алгоритм рівня / Друк</button>
+    </div>
+  </div>
+  <div class="overflow-x-auto mt-4">
+    <table class="jtable min-w-[640px]">
+      <thead><tr><th class="w-44">Критерій</th><th>🟡 Жовтий</th><th>🔴 Червоний</th></tr></thead>
+      <tbody>
+        <tr><td class="font-semibold">Загроза</td><td>Дронова (БпЛА)</td><td>Ракетна, ракетно-дронова, масована дронова</td></tr>
+        <tr><td class="font-semibold">Освітній процес</td><td>Припиняється*</td><td>Припиняється негайно</td></tr>
+        <tr><td class="font-semibold">Переміщення</td><td>Організоване, за маршрутом до укриття</td><td>Екстрене; за браком часу — «дві стіни»</td></tr>
+        <tr><td class="font-semibold">Продовження занять</td><td>Можливе в укритті за наявності умов</td><td>Лише в укритті / після відбою</td></tr>
+        <tr><td class="font-semibold">Масові заходи</td><td>Призупинити, людей — в укриття</td><td>Негайно призупинити, людей — в укриття</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="text-xs text-slate-500 mt-3 space-y-1.5">
+    <p>* Виняток за постановою — заклади з облаштованими ЗС ЦЗ. Для коледжу з найпростішим укриттям: <b>обидва рівні → укриття</b>.</p>
+    <p>• Місткість укриття визначає граничну кількість людей у будівлі; бракує місць — позмінне/змішане навчання за рішенням директора.</p>
+    <p>• Примус працівників прямувати на роботу під час тривоги неприпустимий; суворіші рішення військової адміністрації мають пріоритет.</p>
+    <p>• <b>Не плутати:</b> жовтий/червоний — рівні сигналу «Повітряна тривога» (КМУ № 1092). Загроза нападу на заклад регулюється окремо — наказ МВС/МОН № 685/1013 (картка нижче).</p>
+  </div>
+</div>`;
+const baseRenderCivil=renderCivil;
+renderCivil=function(){baseRenderCivil();
+const cards=document.getElementById('civCards');
+if(cards&&!document.getElementById('civ-levels'))cards.insertAdjacentHTML('afterbegin',LEVELS_HTML);
+refreshIcons();};
+
+/* 7. Пошуковий індекс */
+const xi=IDX.findIndex(x=>x.act.t==='emg'&&x.act.id==='em-air');
+if(xi>=0)IDX.splice(xi,1);
+[YL,RD].forEach(e=>IDX.push({label:e.title,sub:'Аварійний алгоритм',act:{t:'emg',id:e.id},text:(e.title+' '+e.steps.join(' ')).toLowerCase()}));
+['kmu-1092','mon-rec-1092'].forEach(id=>{const n=N.find(x=>x.id===id);if(n)IDX.push({label:n.title,sub:CATLBL[n.cat],act:{t:'norm',id:n.id},text:(n.title+' '+n.num+' '+n.desc+' жовтий червоний рівень 1092').toLowerCase()});});
+IDX.push({label:'Шкала рівнів небезпеки: жовтий і червоний',sub:'Пам’ятка ЦЗ · порівняльна таблиця',act:{t:'civcard',id:'levels'},text:'жовтий червоний рівень загрози дронова ракетна 1092 шкала укриття повітряна тривога'});
+
+/* 8. Перемальовуємо оновлені блоки */
+renderNorms();renderLegal();renderCivil();updateDash();refreshIcons();
+})();
+</script>
+<script>
+/* ===== ПАТЧ № 3 (12.2026): виправлення посилань нормативної бази ===== */
+(function(){
+if(typeof N==='undefined')return;
+/* 1. Два хибні посилання */
+const FIX={
+ 'mvs-1417':'https://zakon.rada.gov.ua/laws/show/z0252-15',  /* Правила пожежної безпеки в Україні */
+ 'kcz':'https://zakon.rada.gov.ua/laws/show/5403-17'         /* Кодекс цивільного захисту */
+};
+N.forEach(n=>{if(FIX[n.id])n.url=FIX[n.id];});
+/* 2. Офіційна назва постанови КМУ № 138 */
+const k138=N.find(n=>n.id==='kmu-138');
+if(k138){k138.title='Деякі питання використання об’єктів фонду захисних споруд цивільного захисту';
+k138.desc='Затверджує порядки створення, утримання та використання фонду захисних споруд ЦЗ: облік і паспортизація укриттів, інвентаризація, виключення споруд із фонду.';}
+/* 3. Постанова № 1092 діє зі змінами (КМУ № 1128 від 15.09.2026) */
+const k1092=N.find(n=>n.id==='kmu-1092');
+if(k1092)k1092.desc='Два рівні сигналу «Повітряна тривога»: жовтий — дронова загроза; червоний — ракетна, ракетно-дронова або масована дронова. За жовтого рівня освітній процес припиняється (виняток — заклади з облаштованими ЗС ЦЗ). Є зміни: постанова КМУ № 1128 від 15.09.2026.';
+/* 4. Синхронізація пошукового індексу */
+if(typeof IDX!=='undefined'){IDX.forEach(x=>{if(x.act&&x.act.t==='norm'){const n=N.find(y=>y.id===x.act.id);if(n){x.label=n.title;x.text=(n.title+' '+n.num+' '+n.desc).toLowerCase();}}});}
+/* 5. Перемальовуємо */
+if(typeof renderNorms==='function')renderNorms();
+if(typeof renderLegal==='function')renderLegal();
+if(typeof refreshIcons==='function')refreshIcons();
+})();
+</script>
+</body>
+</html>
